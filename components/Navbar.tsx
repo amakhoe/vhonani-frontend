@@ -73,7 +73,7 @@ export default function Navbar() {
   // On the home page the bar sits transparently over the full-screen hero
   const isHome = pathname === "/";
   const overHero = isHome && !solid;
-  const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-orange-600";
+  const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-brand-600";
 
   return (
     <>
@@ -113,7 +113,7 @@ export default function Navbar() {
                 <ul className="rounded-2xl border border-zinc-100 bg-white p-2 shadow-xl shadow-zinc-900/10">
                   {solutions.map((s) => (
                     <li key={s.href}>
-                      <Link href={s.href} className="block rounded-xl px-4 py-3 transition-colors hover:bg-orange-50">
+                      <Link href={s.href} className="block rounded-xl px-4 py-3 transition-colors hover:bg-brand-50">
                         <span className="block text-[13px] font-semibold text-zinc-900">{s.label}</span>
                         <span className="block text-[11px] text-zinc-500">{s.description}</span>
                       </Link>
@@ -135,7 +135,7 @@ export default function Navbar() {
               className={`hidden items-center gap-2.5 rounded-xl py-2 pl-4 pr-2 text-[13px] font-semibold transition sm:inline-flex ${
                 overHero
                   ? "border border-white/10 bg-black/55 text-white backdrop-blur-md hover:bg-black/70"
-                  : "bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-md shadow-orange-500/25 hover:shadow-lg hover:shadow-orange-500/30"
+                  : "bg-linear-to-r from-brand-500 to-brand-600 text-white shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/30"
               }`}
             >
               Talk to Vhonani
@@ -181,17 +181,17 @@ export default function Navbar() {
               <Link
                 key={s.href}
                 href={s.href}
-                className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50"
+                className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-brand-50"
               >
                 {s.label}
               </Link>
             ))}
-            <Link href="/contact" className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50">
+            <Link href="/contact" className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-brand-50">
               Contacts
             </Link>
             <Link
               href="/contact"
-              className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-orange-500 to-orange-600 px-5 py-3 text-[13px] font-semibold text-white"
+              className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-brand-500 to-brand-600 px-5 py-3 text-[13px] font-semibold text-white"
             >
               Talk to Vhonani
               <ChevronRight />

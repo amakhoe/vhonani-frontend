@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import Reveal from "./Reveal";
 
-// Words wrapped in *asterisks* are highlighted in the brand orange.
+// Words wrapped in *asterisks* are highlighted in the brand blue.
 const TEXT =
   "Vhonani Tech is a technology company that helps businesses grow through *smart* *software,* *reliable* *cloud* *infrastructure* and *practical* *automation.* We combine local market knowledge with technical expertise to turn complex challenges into simple, scalable solutions — so our clients can focus on what they do best.";
 
@@ -53,7 +53,7 @@ export default function About() {
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-3">
           <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-            <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true" />
             About us
           </p>
         </Reveal>
@@ -69,7 +69,7 @@ export default function About() {
               <span
                 key={i}
                 aria-hidden="true"
-                className={`transition-opacity duration-150 ${w.accent ? "text-orange-500" : "text-zinc-900"}`}
+                className={`transition-opacity duration-150 ${w.accent ? "text-brand-500" : "text-zinc-900"}`}
                 style={{ opacity: `clamp(0.14, calc(var(--p) * (var(--n) + 4) - ${i}), 1)` }}
               >
                 {w.text}{" "}
@@ -80,7 +80,7 @@ export default function About() {
           <Reveal delay={150}>
             <Link
               href="/about"
-              className="group mt-12 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-zinc-900 transition hover:border-orange-500 hover:text-orange-600"
+              className="group mt-12 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-zinc-900 transition hover:border-brand-500 hover:text-brand-600"
             >
               More about Vhonani Tech
               <svg

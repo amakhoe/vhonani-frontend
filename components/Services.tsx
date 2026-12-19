@@ -104,11 +104,11 @@ export default function Services() {
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-7">
           <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-            <span className="h-2 w-2 rounded-full bg-orange-500" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true" />
             Our services
           </p>
           <h2 className="mt-5 text-[clamp(1.9rem,3.6vw,3.25rem)] leading-[1.08] font-medium tracking-[-0.03em] text-zinc-900">
-            Everything your business needs to <span className="text-orange-500">grow digitally</span>
+            Everything your business needs to <span className="text-brand-500">grow digitally</span>
           </h2>
         </Reveal>
         <Reveal delay={120} className="lg:col-span-5">
@@ -126,7 +126,7 @@ export default function Services() {
             <Reveal delay={i * 110} className="h-full">
               <Link
                 href={s.href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/10"
+                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/10"
               >
                 {/* Photo */}
                 <div className="relative aspect-16/11 overflow-hidden rounded-2xl bg-zinc-200">
@@ -144,7 +144,7 @@ export default function Services() {
                 </div>
 
                 {/* Icon overlapping the photo */}
-                <span className="relative z-10 -mt-7 ml-5 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-orange-50 text-orange-600 shadow-sm transition-all duration-300 group-hover:-rotate-6 group-hover:bg-linear-to-br group-hover:from-orange-500 group-hover:to-amber-400 group-hover:text-white">
+                <span className="relative z-10 -mt-7 ml-5 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-brand-50 text-brand-600 shadow-sm transition-all duration-300 group-hover:-rotate-6 group-hover:bg-linear-to-br group-hover:from-brand-500 group-hover:to-brand-400 group-hover:text-white">
                   {s.icon}
                 </span>
 
@@ -160,7 +160,7 @@ export default function Services() {
                   ))}
                 </ul>
 
-                <span className="mt-auto flex items-center gap-1.5 pt-8 text-[13px] font-semibold text-zinc-900 transition-colors group-hover:text-orange-600">
+                <span className="mt-auto flex items-center gap-1.5 pt-8 text-[13px] font-semibold text-zinc-900 transition-colors group-hover:text-brand-600">
                   Learn more
                   <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <Arrow />

@@ -97,7 +97,7 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
       <ul className="mt-5 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
-            <Link href={link.href} className="text-[13px] text-zinc-600 transition-colors hover:text-orange-600">
+            <Link href={link.href} className="text-[13px] text-zinc-600 transition-colors hover:text-brand-600">
               {link.label}
             </Link>
           </li>
@@ -118,11 +118,11 @@ export default function Footer() {
       <div className="w-full">
         {/* CTA banner */}
         <Reveal>
-          <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-orange-500 via-orange-600 to-amber-400 bg-size-[200%_200%] px-6 py-16 text-center motion-safe:animate-gradient sm:px-12 sm:py-24">
+          <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-500 via-brand-600 to-brand-400 bg-size-[200%_200%] px-6 py-16 text-center motion-safe:animate-gradient sm:px-12 sm:py-24">
             {/* Animated decorative gradient blobs */}
-            <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-yellow-300/60 blur-3xl motion-safe:animate-blob" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-amber-300/70 blur-3xl motion-safe:animate-blob-slow" />
-            <div aria-hidden="true" className="pointer-events-none absolute left-1/3 top-0 h-full w-1/2 -skew-x-12 bg-red-500/30 blur-3xl motion-safe:animate-blob [animation-delay:3s]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-sky-300/50 blur-3xl motion-safe:animate-blob" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-brand-300/60 blur-3xl motion-safe:animate-blob-slow" />
+            <div aria-hidden="true" className="pointer-events-none absolute left-1/3 top-0 h-full w-1/2 -skew-x-12 bg-brand-900/40 blur-3xl motion-safe:animate-blob [animation-delay:3s]" />
 
             <div className="relative mx-auto max-w-2xl">
               <Reveal delay={150}>
@@ -139,7 +139,7 @@ export default function Footer() {
               <Reveal delay={450}>
                 <Link
                   href="/contact"
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-zinc-900 shadow-lg shadow-orange-900/20 transition hover:scale-[1.04] hover:shadow-xl"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-zinc-900 shadow-lg shadow-brand-900/20 transition hover:scale-[1.04] hover:shadow-xl"
                 >
                   Start Your Project
                   <span className="motion-safe:animate-nudge">
@@ -162,8 +162,8 @@ export default function Footer() {
             </p>
             <ul className="mt-5 space-y-2 text-[13px]">
               <li>
-                <a href="mailto:info@vhonanitech.com" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-orange-600">
-                  <svg {...iconProps} className="text-orange-500">
+                <a href="mailto:info@vhonanitech.com" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-brand-600">
+                  <svg {...iconProps} className="text-brand-500">
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="m22 7-10 6L2 7" />
                   </svg>
@@ -171,8 +171,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+258841832900" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-orange-600">
-                  <svg {...iconProps} className="text-orange-500">
+                <a href="tel:+258841832900" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-brand-600">
+                  <svg {...iconProps} className="text-brand-500">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   +258 84 183 2900
@@ -187,7 +187,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition hover:bg-orange-100 hover:text-orange-600"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition hover:bg-brand-100 hover:text-brand-600"
                   >
                     {s.icon}
                   </a>
@@ -219,7 +219,7 @@ export default function Footer() {
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="transition-colors hover:text-orange-600">
+                <Link href={link.href} className="transition-colors hover:text-brand-600">
                   {link.label}
                 </Link>
               </li>
