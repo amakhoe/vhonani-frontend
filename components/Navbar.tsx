@@ -130,9 +130,10 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
   }, [router, contactHref]);
 
   const solid = scrolled || menuOpen;
-  // On the home page the bar sits transparently over the full-screen hero
-  const isHome = pathname === `/${lang}` || pathname === `/${lang}/`;
-  const overHero = isHome && !solid;
+  // Pages with a full-bleed dark hero: the bar sits transparently on top of it
+  const page = pathname.replace(/^\/(pt|en)/, "").replace(/\/$/, "");
+  const darkHero = page === "" || page === "/services";
+  const overHero = darkHero && !solid;
   const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-orange-600";
 
   return (
@@ -179,6 +180,15 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
                       </Link>
                     </li>
                   ))}
+                  <li className="mt-1 border-t border-zinc-100 pt-1">
+                    <Link
+                      href={localize(lang, "/services")}
+                      className="flex items-center justify-between rounded-xl px-4 py-3 text-[13px] font-semibold text-orange-600 transition-colors hover:bg-orange-50"
+                    >
+                      {dict.allServices}
+                      <ChevronRight />
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -232,7 +242,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
         <div
           id="mobile-menu"
           className={`overflow-hidden transition-[max-height] duration-300 ease-out md:hidden ${
-            menuOpen ? "max-h-[32rem]" : "max-h-0"
+            menuOpen ? "max-h-128" : "max-h-0"
           }`}
         >
           <div className="space-y-1 px-4 pb-6 sm:px-8">
@@ -248,6 +258,12 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
                 {s.label}
               </Link>
             ))}
+            <Link
+              href={localize(lang, "/services")}
+              className="block rounded-xl px-3 py-2.5 text-[13px] font-semibold text-orange-600 hover:bg-orange-50"
+            >
+              {dict.allServices}
+            </Link>
             <Link href={contactHref} className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50">
               {dict.contacts}
             </Link>
@@ -263,7 +279,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
       </header>
 
       {/* Spacer so page content isn't hidden behind the fixed navbar (the home hero sits underneath it) */}
-      {!isHome && <div aria-hidden="true" className="h-16 shrink-0" />}
+      {!darkHero && <div aria-hidden="true" className="h-16 shrink-0" />}
     </>
   );
 }

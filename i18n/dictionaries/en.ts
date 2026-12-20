@@ -13,11 +13,12 @@ const en = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Language",
+    allServices: "View all services",
     solutionItems: [
-      { label: "Web Development", href: "/services/web", description: "Fast, modern websites & web apps" },
-      { label: "Mobile Apps", href: "/services/mobile", description: "iOS & Android apps people love" },
-      { label: "Cloud Solutions", href: "/services/cloud", description: "Scalable, secure infrastructure" },
-      { label: "IT Consulting", href: "/services/consulting", description: "Strategy & support for your tech" },
+      { label: "Web Development", href: "/services#web", description: "Fast, modern websites & web apps" },
+      { label: "Mobile Apps", href: "/services#mobile", description: "iOS & Android apps people love" },
+      { label: "Cloud Solutions", href: "/services#cloud", description: "Scalable, secure infrastructure" },
+      { label: "IT Consulting", href: "/services#consulting", description: "Strategy & support for your tech" },
     ],
   },
   hero: {
@@ -37,33 +38,89 @@ const en = {
     text: "Vhonani Tech is a technology company that helps businesses grow through *smart* *software,* *reliable* *cloud* *infrastructure* and *practical* *automation.* We combine local market knowledge with technical expertise to turn complex challenges into simple, scalable solutions — so our clients can focus on what they do best.",
     more: "More about Vhonani Tech",
   },
-  services: {
-    title: "Solutions for your business",
-    subtitle:
-      "We design, build and run the technology that keeps your business moving — from the first line of code to ongoing support.",
+  // TODO: confirm each project's category and description with the product owners.
+  projects: {
+    title: "Our projects",
+    subtitle: "Products we have designed and built to solve real problems for businesses and institutions.",
     items: [
       {
+        name: "Cresentia",
+        category: "Digital platform",
+        description: "A digital platform that helps businesses organise their work and grow with confidence.",
+        alt: "Cresentia project cover",
+      },
+      {
+        name: "SIGREST",
+        category: "Restaurant management",
+        description: "An integrated system for restaurants: orders, tables, stock and billing in one place.",
+        alt: "SIGREST project cover",
+      },
+      {
+        name: "Schollar",
+        category: "Education",
+        description: "School management that connects students, teachers and administration in one platform.",
+        alt: "Schollar project cover",
+      },
+      {
+        name: "WeManage",
+        category: "Business management",
+        description: "A management tool for teams to plan tasks, track progress and run day-to-day operations.",
+        alt: "WeManage project cover",
+      },
+    ],
+  },
+  servicesPage: {
+    metaTitle: "Services | Vhonani Tech, Lda",
+    metaDescription:
+      "Web development, mobile apps, cloud solutions and IT consulting — technology built around your business by Vhonani Tech.",
+    eyebrow: "Our services",
+    title: "Technology that works as hard as your business",
+    subtitle:
+      "From the first idea to ongoing support, we design, build and run digital solutions that make your operation faster, simpler and ready to grow.",
+    primaryCta: "Start a project",
+    secondaryCta: "Explore services",
+    itemCta: "Talk about this service",
+    items: [
+      {
+        id: "web",
         title: "Web Development",
         description:
-          "Fast, modern websites and web apps built to turn visitors into customers and grow with your business.",
+          "Fast, modern websites and web applications that turn visitors into customers and grow with your business.",
+        features: ["Corporate websites & landing pages", "Web apps and client portals", "E-commerce and online payments", "SEO, performance and analytics"],
         alt: "Laptop showing code on a bright, tidy desk",
       },
       {
+        id: "mobile",
         title: "Mobile Apps",
         description:
           "Intuitive iOS and Android apps that put your services in your customers' pockets, around the clock.",
+        features: ["iOS and Android from one codebase", "UX/UI design and prototyping", "Integration with your systems", "Publishing and maintenance"],
         alt: "Hand holding a smartphone with a mobile app on screen",
       },
       {
+        id: "cloud",
         title: "Cloud Solutions",
-        description: "Secure, scalable infrastructure and automated workflows that keep your systems running smoothly.",
+        description:
+          "Secure, scalable infrastructure and automated workflows that keep your systems running smoothly.",
+        features: ["Cloud migration and hosting", "Process automation", "Backups and disaster recovery", "Monitoring and security"],
         alt: "Server racks with network cabling in a data centre",
       },
       {
+        id: "consulting",
         title: "IT Consulting",
-        description: "Practical technology strategy and support, so every tech investment moves your business forward.",
+        description:
+          "Practical technology strategy and support, so every tech investment moves your business forward.",
+        features: ["Digital transformation roadmap", "Systems audit and architecture", "Team training", "Ongoing technical support"],
         alt: "Team planning a technology strategy with sticky notes on a whiteboard",
       },
+    ],
+    processEyebrow: "How we work",
+    processTitle: "A clear process, from idea to impact",
+    steps: [
+      { title: "Discover", text: "We listen, study your operation and define the problem worth solving." },
+      { title: "Design", text: "We plan the solution, the architecture and the experience — together with you." },
+      { title: "Build", text: "We develop in short cycles, with regular demos so you always see progress." },
+      { title: "Support", text: "We launch, monitor and keep improving the solution as your business grows." },
     ],
   },
   why: {
@@ -122,10 +179,10 @@ const en = {
       { label: "Careers", href: "/careers" },
     ],
     serviceLinks: [
-      { label: "Web Development", href: "/services/web" },
-      { label: "Mobile Apps", href: "/services/mobile" },
-      { label: "Cloud Solutions", href: "/services/cloud" },
-      { label: "IT Consulting", href: "/services/consulting" },
+      { label: "Web Development", href: "/services#web" },
+      { label: "Mobile Apps", href: "/services#mobile" },
+      { label: "Cloud Solutions", href: "/services#cloud" },
+      { label: "IT Consulting", href: "/services#consulting" },
       { label: "Contact", href: "/contact" },
     ],
     legalLinks: [

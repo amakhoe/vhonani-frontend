@@ -125,7 +125,60 @@ body {
   }
 }
 
+/* ---------- Services page animated background ---------- */
+@keyframes grid-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate3d(8%, -6%, 0) rotate(25deg) scale(1.15);
+  }
+  66% {
+    transform: translate3d(-6%, 5%, 0) rotate(-20deg) scale(0.95);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: var(--o, 0.6);
+  }
+  100% {
+    transform: translateY(-70vh);
+    opacity: 0;
+  }
+}
+
+@keyframes beam {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(-30%) skewX(-20deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateX(30%) skewX(-20deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-animated-bg] * {
+    animation: none !important;
+  }
   [data-kenburns] {
     animation: none !important;
     transform: scale(1.06);

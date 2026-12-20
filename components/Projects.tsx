@@ -4,23 +4,24 @@ import { localize } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import Reveal from "./Reveal";
 
-// Links and photos (in /public/services, free Unsplash stock — replace any time).
-// Titles, descriptions and alt text come from the dictionary, in the same order.
-const SERVICES = [
-  { href: "/services/web", image: "/services/web.jpg" },
-  { href: "/services/mobile", image: "/services/mobile.jpg" },
-  { href: "/services/cloud", image: "/services/cloud.jpg" },
-  { href: "/services/consulting", image: "/services/consulting.jpg" },
+// Links and cover images (in /public). The photos are temporary stock —
+// replace them with screenshots of each project (same file names) any time.
+// Names, descriptions and alt text come from the dictionary, in the same order.
+const PROJECTS = [
+  { slug: "cresentia", image: "/services/consulting.jpg" },
+  { slug: "sigrest", image: "/services/web.jpg" },
+  { slug: "schollar", image: "/services/mobile.jpg" },
+  { slug: "wemanage", image: "/services/cloud.jpg" },
 ];
 
-export default async function Services() {
+export default async function Projects() {
   const lang = await getLocale();
-  const { services: t } = await getDictionary();
-  const items = SERVICES.map((s, i) => ({ ...s, ...t.items[i], href: localize(lang, s.href) }));
+  const { projects: t } = await getDictionary();
+  const items = PROJECTS.map((p, i) => ({ ...p, ...t.items[i], href: localize(lang, `/projects/${p.slug}`) }));
 
   return (
     <section
-      id="services"
+      id="projects"
       className="w-full bg-[#1c1c1c] px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
       style={{
         backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
@@ -37,16 +38,16 @@ export default async function Services() {
 
       {/* Cards */}
       <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {items.map((s, i) => (
-          <li key={s.href}>
+        {items.map((p, i) => (
+          <li key={p.slug}>
             <Reveal delay={i * 110} className="h-full">
               <Link
-                href={s.href}
+                href={p.href}
                 className="group relative block aspect-8/7 overflow-hidden rounded-2xl bg-zinc-800 outline-none ring-white/40 focus-visible:ring-2"
               >
                 <Image
-                  src={s.image}
-                  alt={s.alt}
+                  src={p.image}
+                  alt={p.alt}
                   fill
                   sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
@@ -59,8 +60,9 @@ export default async function Services() {
                 />
 
                 <div className="relative p-7 sm:p-8">
-                  <h3 className="text-[20px] font-medium tracking-[-0.01em] text-white">{s.title}</h3>
-                  <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/80">{s.description}</p>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-orange-400">{p.category}</span>
+                  <h3 className="mt-2 text-[20px] font-medium tracking-[-0.01em] text-white">{p.name}</h3>
+                  <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/80">{p.description}</p>
                 </div>
 
                 {/* Hover arrow */}
