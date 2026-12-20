@@ -1,0 +1,151 @@
+import type { Dictionary } from "./en";
+
+const pt: Dictionary = {
+  meta: {
+    title: "Vhonani Tech, Lda",
+    description:
+      "A Vhonani Tech, Lda desenvolve websites, aplicações móveis, soluções cloud e consultoria em TI para empresas em crescimento.",
+  },
+  logo: { homeLabel: "Página inicial da Vhonani Tech" },
+  nav: {
+    mainLabel: "Principal",
+    solutions: "Soluções",
+    contacts: "Contactos",
+    talk: "Fale com a Vhonani",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    language: "Idioma",
+    solutionItems: [
+      { label: "Desenvolvimento Web", href: "/services/web", description: "Websites e aplicações web rápidos e modernos" },
+      { label: "Aplicações Móveis", href: "/services/mobile", description: "Apps iOS e Android que as pessoas adoram" },
+      { label: "Soluções Cloud", href: "/services/cloud", description: "Infraestrutura escalável e segura" },
+      { label: "Consultoria em TI", href: "/services/consulting", description: "Estratégia e suporte para a sua tecnologia" },
+    ],
+  },
+  hero: {
+    carouselLabel: "Destaques da Vhonani Tech",
+    title: "Impulsionamos empresas com tecnologia e automação",
+    subtitle:
+      "A Vhonani Tech une o conhecimento do mercado local à experiência técnica para ajudar empresas de todos os setores a continuar a avançar.",
+    slides: [
+      { label: "Cidades inteligentes", alt: "Vista aérea de uma cidade costeira ao pôr do sol" },
+      { label: "Crescimento empresarial", alt: "Horizonte de uma cidade ao fim da tarde visto de cima" },
+      { label: "Redes conectadas", alt: "Luzes de cidades no planeta vistas do espaço" },
+      { label: "Sistemas empresariais", alt: "Torres de escritórios em vidro a erguer-se no céu" },
+    ],
+  },
+  about: {
+    text: "A Vhonani Tech é uma empresa de tecnologia que ajuda negócios a crescer com *software* *inteligente,* *infraestrutura* *cloud* *fiável* e *automação* *prática.* Unimos o conhecimento do mercado local à experiência técnica para transformar desafios complexos em soluções simples e escaláveis — para que os nossos clientes se possam concentrar no que fazem de melhor.",
+    more: "Saiba mais sobre a Vhonani Tech",
+  },
+  services: {
+    title: "Soluções para o seu negócio",
+    subtitle:
+      "Concebemos, desenvolvemos e gerimos a tecnologia que mantém o seu negócio em movimento — da primeira linha de código ao suporte contínuo.",
+    items: [
+      {
+        title: "Desenvolvimento Web",
+        description:
+          "Websites e aplicações web rápidos e modernos, feitos para transformar visitantes em clientes e crescer com o seu negócio.",
+        alt: "Portátil a mostrar código numa secretária clara e arrumada",
+      },
+      {
+        title: "Aplicações Móveis",
+        description:
+          "Apps iOS e Android intuitivas que colocam os seus serviços no bolso dos seus clientes, a qualquer hora.",
+        alt: "Mão a segurar um smartphone com uma aplicação no ecrã",
+      },
+      {
+        title: "Soluções Cloud",
+        description:
+          "Infraestrutura segura e escalável e fluxos de trabalho automatizados que mantêm os seus sistemas a funcionar sem falhas.",
+        alt: "Racks de servidores com cabos de rede num centro de dados",
+      },
+      {
+        title: "Consultoria em TI",
+        description:
+          "Estratégia e suporte tecnológico práticos, para que cada investimento em tecnologia faça o seu negócio avançar.",
+        alt: "Equipa a planear uma estratégia tecnológica com post-its num quadro branco",
+      },
+    ],
+  },
+  why: {
+    title: ["A tecnologia certa. Uma equipa próxima.", "Resultados que fazem o seu negócio avançar."],
+    prev: "Anterior",
+    next: "Seguinte",
+    cards: [
+      {
+        title: "Tecnologia",
+        text: "IA e automação aplicadas aos desafios reais do seu negócio.",
+        labels: ["Dados", "Modelos", "Decisões", "Ações"],
+      },
+      {
+        title: "Suporte",
+        text: "Uma equipa próxima, da primeira conversa à evolução da sua solução.",
+        labels: ["Equipa", "Negócio", "Proximidade"],
+      },
+      {
+        title: "Resultados",
+        text: "Foco no que faz a diferença: menos tarefas repetitivas e mais valor para o negócio.",
+        labels: ["Valor gerado", "Tempo"],
+      },
+      {
+        title: "Integração contínua",
+        text: "Conectamos os seus sistemas e evoluímos a solução com a sua operação.",
+        labels: ["Conectar", "Aprender", "Evoluir"],
+      },
+      {
+        title: "Segurança",
+        text: "Proteção de dados e controlo de acesso considerados desde o desenho da solução.",
+        labels: [],
+      },
+      {
+        title: "Conhecimento local",
+        text: "Tecnologia com contexto, criada por quem entende os desafios do mercado africano.",
+        labels: [],
+      },
+    ],
+  },
+  footer: {
+    ctaTitle: "Vamos construir a tecnologia que o seu negócio merece",
+    ctaText:
+      "De websites e aplicações móveis à infraestrutura cloud e suporte de TI, a Vhonani Tech transforma as suas ideias em soluções digitais fiáveis.",
+    ctaButton: "Inicie o Seu Projeto",
+    tagline:
+      "Um parceiro tecnológico que ajuda startups e empresas em crescimento a conceber, desenvolver e escalar produtos digitais modernos — com rapidez e fiabilidade.",
+    company: "Empresa",
+    services: "Serviços",
+    newsletter: "Newsletter",
+    newsletterText:
+      "Receba dicas de tecnologia, novidades e ideias para fazer crescer o seu negócio com tecnologia mais inteligente.",
+    companyLinks: [
+      { label: "Início", href: "/" },
+      { label: "Sobre nós", href: "/about" },
+      { label: "Projetos", href: "/projects" },
+      { label: "Blog", href: "/blog" },
+      { label: "Carreiras", href: "/careers" },
+    ],
+    serviceLinks: [
+      { label: "Desenvolvimento Web", href: "/services/web" },
+      { label: "Aplicações Móveis", href: "/services/mobile" },
+      { label: "Soluções Cloud", href: "/services/cloud" },
+      { label: "Consultoria em TI", href: "/services/consulting" },
+      { label: "Contacto", href: "/contact" },
+    ],
+    legalLinks: [
+      { label: "Política de Privacidade", href: "/privacy" },
+      { label: "Termos de Serviço", href: "/terms" },
+      { label: "Segurança", href: "/security" },
+      { label: "Cookies", href: "/cookies" },
+    ],
+    rights: "Todos os direitos reservados.",
+  },
+  newsletter: {
+    emailLabel: "Endereço de email",
+    placeholder: "Endereço de email",
+    subscribe: "Subscrever",
+    thanks: "Obrigado por subscrever! Verifique a sua caixa de entrada em breve.",
+  },
+};
+
+export default pt;

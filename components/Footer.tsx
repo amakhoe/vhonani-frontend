@@ -1,30 +1,9 @@
 import Link from "next/link";
+import { localize } from "@/i18n/config";
+import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import NewsletterForm from "./NewsletterForm";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
-
-const companyLinks = [
-  { label: "Home", href: "/" },
-  { label: "About us", href: "/about" },
-  { label: "Our Work", href: "/projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "Careers", href: "/careers" },
-];
-
-const serviceLinks = [
-  { label: "Web Development", href: "/services/web" },
-  { label: "Mobile Apps", href: "/services/mobile" },
-  { label: "Cloud Solutions", href: "/services/cloud" },
-  { label: "IT Consulting", href: "/services/consulting" },
-  { label: "Contact", href: "/contact" },
-];
-
-const legalLinks = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Security", href: "/security" },
-  { label: "Cookies", href: "/cookies" },
-];
 
 const iconProps = {
   width: 16,
@@ -97,7 +76,7 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
       <ul className="mt-5 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
-            <Link href={link.href} className="text-[13px] text-zinc-600 transition-colors hover:text-brand-600">
+            <Link href={link.href} className="text-[13px] text-zinc-600 transition-colors hover:text-orange-600">
               {link.label}
             </Link>
           </li>
@@ -112,36 +91,41 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-export default function Footer() {
+export default async function Footer() {
+  const lang = await getLocale();
+  const dict = await getDictionary();
+  const t = dict.footer;
+  const loc = (links: { label: string; href: string }[]) =>
+    links.map((l) => ({ ...l, href: localize(lang, l.href) }));
+
   return (
     <footer className="w-full bg-zinc-50 px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
       <div className="w-full">
         {/* CTA banner */}
         <Reveal>
-          <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-500 via-brand-600 to-brand-400 bg-size-[200%_200%] px-6 py-16 text-center motion-safe:animate-gradient sm:px-12 sm:py-24">
+          <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-orange-500 via-orange-600 to-amber-400 bg-size-[200%_200%] px-6 py-16 text-center motion-safe:animate-gradient sm:px-12 sm:py-24">
             {/* Animated decorative gradient blobs */}
-            <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-sky-300/50 blur-3xl motion-safe:animate-blob" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-brand-300/60 blur-3xl motion-safe:animate-blob-slow" />
-            <div aria-hidden="true" className="pointer-events-none absolute left-1/3 top-0 h-full w-1/2 -skew-x-12 bg-brand-900/40 blur-3xl motion-safe:animate-blob [animation-delay:3s]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-yellow-300/60 blur-3xl motion-safe:animate-blob" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-amber-300/70 blur-3xl motion-safe:animate-blob-slow" />
+            <div aria-hidden="true" className="pointer-events-none absolute left-1/3 top-0 h-full w-1/2 -skew-x-12 bg-red-500/30 blur-3xl motion-safe:animate-blob [animation-delay:3s]" />
 
             <div className="relative mx-auto max-w-2xl">
               <Reveal delay={150}>
                 <h2 className="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
-                  Let&apos;s build the technology your business deserves
+                  {t.ctaTitle}
                 </h2>
               </Reveal>
               <Reveal delay={300}>
                 <p className="mx-auto mt-4 max-w-lg text-[13px] leading-relaxed text-white/85 sm:text-sm">
-                  From custom websites and mobile apps to cloud infrastructure and IT support,
-                  Vhonani Tech turns your ideas into reliable digital solutions.
+                  {t.ctaText}
                 </p>
               </Reveal>
               <Reveal delay={450}>
                 <Link
-                  href="/contact"
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-zinc-900 shadow-lg shadow-brand-900/20 transition hover:scale-[1.04] hover:shadow-xl"
+                  href={localize(lang, "/contact")}
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-zinc-900 shadow-lg shadow-orange-900/20 transition hover:scale-[1.04] hover:shadow-xl"
                 >
-                  Start Your Project
+                  {t.ctaButton}
                   <span className="motion-safe:animate-nudge">
                     <ChevronRight />
                   </span>
@@ -155,15 +139,12 @@ export default function Footer() {
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <Logo />
-            <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-zinc-600">
-              A technology partner helping startups and growing businesses design, build and
-              scale modern digital products — fast and reliably.
-            </p>
+            <Logo href={localize(lang, "/")} label={dict.logo.homeLabel} />
+            <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-zinc-600">{t.tagline}</p>
             <ul className="mt-5 space-y-2 text-[13px]">
               <li>
-                <a href="mailto:info@vhonanitech.com" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-brand-600">
-                  <svg {...iconProps} className="text-brand-500">
+                <a href="mailto:info@vhonanitech.com" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-orange-600">
+                  <svg {...iconProps} className="text-orange-500">
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="m22 7-10 6L2 7" />
                   </svg>
@@ -171,8 +152,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+258841832900" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-brand-600">
-                  <svg {...iconProps} className="text-brand-500">
+                <a href="tel:+258841832900" className="inline-flex items-center gap-2 text-zinc-700 transition-colors hover:text-orange-600">
+                  <svg {...iconProps} className="text-orange-500">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   +258 84 183 2900
@@ -187,7 +168,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition hover:bg-brand-100 hover:text-brand-600"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition hover:bg-orange-100 hover:text-orange-600"
                   >
                     {s.icon}
                   </a>
@@ -198,28 +179,25 @@ export default function Footer() {
 
           {/* Link columns */}
           <div className="grid grid-cols-2 gap-8 lg:col-span-4">
-            <FooterColumn title="Company" links={companyLinks} />
-            <FooterColumn title="Services" links={serviceLinks} />
+            <FooterColumn title={t.company} links={loc(t.companyLinks)} />
+            <FooterColumn title={t.services} links={loc(t.serviceLinks)} />
           </div>
 
           {/* Newsletter */}
           <div className="lg:col-span-4">
-            <h3 className="text-base font-semibold text-zinc-900">Newsletter</h3>
-            <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-zinc-600">
-              Get tech tips, product updates and insights on growing your business with
-              smarter technology.
-            </p>
-            <NewsletterForm />
+            <h3 className="text-base font-semibold text-zinc-900">{t.newsletter}</h3>
+            <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-zinc-600">{t.newsletterText}</p>
+            <NewsletterForm dict={dict.newsletter} />
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 rounded-2xl bg-white px-6 py-4 text-[13px] text-zinc-500 shadow-sm sm:flex-row">
-          <p>&copy; <CopyrightYear /> Vhonani Tech. All rights reserved.</p>
+          <p>&copy; <CopyrightYear /> Vhonani Tech. {t.rights}</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {legalLinks.map((link) => (
+            {loc(t.legalLinks).map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="transition-colors hover:text-brand-600">
+                <Link href={link.href} className="transition-colors hover:text-orange-600">
                   {link.label}
                 </Link>
               </li>

@@ -3,14 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LOCALE_COOKIE, locales, localize, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import Logo from "./Logo";
-
-const solutions = [
-  { label: "Web Development", href: "/services/web", description: "Fast, modern websites & web apps" },
-  { label: "Mobile Apps", href: "/services/mobile", description: "iOS & Android apps people love" },
-  { label: "Cloud Solutions", href: "/services/cloud", description: "Scalable, secure infrastructure" },
-  { label: "IT Consulting", href: "/services/consulting", description: "Strategy & support for your tech" },
-];
 
 function ChevronDown({ className = "" }: { className?: string }) {
   return (
@@ -28,13 +23,78 @@ function ChevronRight() {
   );
 }
 
-export default function Navbar() {
+/** Same page in the other language: /pt/contact → /en/contact */
+const switchPath = (pathname: string, to: Locale) => pathname.replace(/^\/(pt|en)(?=\/|$)/, `/${to}`);
+
+/** Remember the choice so the proxy sends the visitor back to it next time. */
+const saveLocale = (to: Locale) => {
+  document.cookie = `${LOCALE_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`;
+};
+
+function LanguageSwitch({
+  lang,
+  pathname,
+  label,
+  overHero,
+  className = "",
+}: {
+  lang: Locale;
+  pathname: string;
+  label: string;
+  overHero: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className={`flex items-center rounded-lg p-0.5 text-[11px] font-semibold uppercase ${
+        overHero ? "bg-white/10 backdrop-blur-md" : "bg-zinc-100"
+      } ${className}`}
+    >
+      {locales.map((l) => {
+        const active = l === lang;
+        return (
+          <Link
+            key={l}
+            href={switchPath(pathname, l)}
+            hrefLang={l}
+            lang={l}
+            aria-current={active ? "true" : undefined}
+            onClick={() => saveLocale(l)}
+            className={`rounded-md px-2 py-1 transition-colors ${
+              active
+                ? overHero
+                  ? "bg-white text-zinc-900"
+                  : "bg-white text-zinc-900 shadow-sm"
+                : overHero
+                  ? "text-white/75 hover:text-white"
+                  : "text-zinc-500 hover:text-zinc-900"
+            }`}
+          >
+            {l}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+type NavbarProps = {
+  lang: Locale;
+  dict: Dictionary["nav"];
+  homeLabel: string;
+};
+
+export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
+
+  const contactHref = localize(lang, "/contact");
 
   // Close menus after navigating to a new page
   if (pathname !== lastPath) {
@@ -62,18 +122,18 @@ export default function Navbar() {
       const el = e.target as HTMLElement | null;
       const typing = !!el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
       if (e.key.toLowerCase() === "s" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        router.push("/contact");
+        router.push(contactHref);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
+  }, [router, contactHref]);
 
   const solid = scrolled || menuOpen;
   // On the home page the bar sits transparently over the full-screen hero
-  const isHome = pathname === "/";
+  const isHome = pathname === `/${lang}` || pathname === `/${lang}/`;
   const overHero = isHome && !solid;
-  const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-brand-600";
+  const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-orange-600";
 
   return (
     <>
@@ -82,8 +142,8 @@ export default function Navbar() {
           solid ? "border-b border-zinc-200/70 bg-white/85 shadow-sm backdrop-blur-md" : "bg-transparent"
         }`}
       >
-        <nav className="flex h-20 w-full items-center justify-between px-4 sm:px-8 lg:px-12" aria-label="Main">
-          <Logo light={overHero} />
+        <nav className="flex h-16 w-full items-center justify-between px-4 sm:px-8 lg:px-12" aria-label={dict.mainLabel}>
+          <Logo href={localize(lang, "/")} label={homeLabel} light={overHero} />
 
           {/* Desktop links */}
           <div className="hidden items-center gap-8 md:flex">
@@ -99,7 +159,7 @@ export default function Navbar() {
                 onClick={() => setSolutionsOpen((o) => !o)}
                 className={`flex items-center gap-1 text-[13px] font-medium transition-colors ${linkColor}`}
               >
-                Solutions
+                {dict.solutions}
                 <ChevronDown className={`transition-transform duration-200 ${solutionsOpen ? "rotate-180" : ""}`} />
               </button>
 
@@ -111,9 +171,9 @@ export default function Navbar() {
                 }`}
               >
                 <ul className="rounded-2xl border border-zinc-100 bg-white p-2 shadow-xl shadow-zinc-900/10">
-                  {solutions.map((s) => (
+                  {dict.solutionItems.map((s) => (
                     <li key={s.href}>
-                      <Link href={s.href} className="block rounded-xl px-4 py-3 transition-colors hover:bg-brand-50">
+                      <Link href={localize(lang, s.href)} className="block rounded-xl px-4 py-3 transition-colors hover:bg-orange-50">
                         <span className="block text-[13px] font-semibold text-zinc-900">{s.label}</span>
                         <span className="block text-[11px] text-zinc-500">{s.description}</span>
                       </Link>
@@ -123,22 +183,24 @@ export default function Navbar() {
               </div>
             </div>
 
-            <Link href="/contact" className={`text-[13px] font-medium transition-colors ${linkColor}`}>
-              Contacts
+            <Link href={contactHref} className={`text-[13px] font-medium transition-colors ${linkColor}`}>
+              {dict.contacts}
             </Link>
           </div>
 
           <div className="flex items-center gap-3">
+            <LanguageSwitch lang={lang} pathname={pathname} label={dict.language} overHero={overHero} />
+
             <Link
-              href="/contact"
+              href={contactHref}
               aria-keyshortcuts="S"
-              className={`hidden items-center gap-2.5 rounded-xl py-2 pl-4 pr-2 text-[13px] font-semibold transition sm:inline-flex ${
+              className={`hidden items-center gap-2.5 rounded-xl py-1.5 pl-4 pr-1.5 text-[13px] font-semibold transition sm:inline-flex ${
                 overHero
                   ? "border border-white/10 bg-black/55 text-white backdrop-blur-md hover:bg-black/70"
-                  : "bg-linear-to-r from-brand-500 to-brand-600 text-white shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/30"
+                  : "bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-md shadow-orange-500/25 hover:shadow-lg hover:shadow-orange-500/30"
               }`}
             >
-              Talk to Vhonani
+              {dict.talk}
               <kbd className="flex h-6 w-6 items-center justify-center rounded-md bg-white/15 font-sans text-[11px] font-semibold">
                 S
               </kbd>
@@ -147,7 +209,7 @@ export default function Navbar() {
             {/* Mobile menu toggle */}
             <button
               type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? dict.closeMenu : dict.openMenu}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((o) => !o)}
@@ -175,25 +237,25 @@ export default function Navbar() {
         >
           <div className="space-y-1 px-4 pb-6 sm:px-8">
             <p className="px-3 pt-2 font-heading text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-              Solutions
+              {dict.solutions}
             </p>
-            {solutions.map((s) => (
+            {dict.solutionItems.map((s) => (
               <Link
                 key={s.href}
-                href={s.href}
-                className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-brand-50"
+                href={localize(lang, s.href)}
+                className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50"
               >
                 {s.label}
               </Link>
             ))}
-            <Link href="/contact" className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-brand-50">
-              Contacts
+            <Link href={contactHref} className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50">
+              {dict.contacts}
             </Link>
             <Link
-              href="/contact"
-              className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-brand-500 to-brand-600 px-5 py-3 text-[13px] font-semibold text-white"
+              href={contactHref}
+              className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-orange-500 to-orange-600 px-5 py-3 text-[13px] font-semibold text-white"
             >
-              Talk to Vhonani
+              {dict.talk}
               <ChevronRight />
             </Link>
           </div>
@@ -201,7 +263,7 @@ export default function Navbar() {
       </header>
 
       {/* Spacer so page content isn't hidden behind the fixed navbar (the home hero sits underneath it) */}
-      {!isHome && <div aria-hidden="true" className="h-20 shrink-0" />}
+      {!isHome && <div aria-hidden="true" className="h-16 shrink-0" />}
     </>
   );
 }

@@ -1,28 +1,29 @@
 import Link from "next/link";
 
-/**
- * Official Vhonani Tech logo (public/logo.png), used as a mask so it can be
- * shown in any colour: brand blue on light backgrounds, white on dark ones.
- */
-export default function Logo({ className = "", light = false }: { className?: string; light?: boolean }) {
+type LogoProps = {
+  /** Localised home URL, e.g. "/pt" */
+  href: string;
+  /** Accessible name for the home link */
+  label: string;
+  className?: string;
+  light?: boolean;
+};
+
+export default function Logo({ href, label, className = "", light = false }: LogoProps) {
   return (
-    <Link href="/" className={`flex items-center ${className}`} aria-label="Vhonani Tech — home">
+    <Link href={href} className={`flex items-center gap-2 ${className}`} aria-label={label}>
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-orange-500 to-amber-400 text-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+        </svg>
+      </span>
       <span
-        role="img"
-        aria-label="Vhonani Tech"
-        className={`block h-7 transition-colors duration-300 ${light ? "bg-white" : "bg-brand-700"}`}
-        style={{
-          aspectRatio: "695 / 92",
-          maskImage: "url(/logo.png)",
-          WebkitMaskImage: "url(/logo.png)",
-          maskSize: "contain",
-          WebkitMaskSize: "contain",
-          maskRepeat: "no-repeat",
-          WebkitMaskRepeat: "no-repeat",
-          maskPosition: "left center",
-          WebkitMaskPosition: "left center",
-        }}
-      />
+        className={`font-heading text-lg font-bold tracking-tight transition-colors duration-300 ${
+          light ? "text-white" : "text-zinc-900"
+        }`}
+      >
+        Vhonani Tech
+      </span>
     </Link>
   );
 }

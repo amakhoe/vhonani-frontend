@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { localize, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import Reveal from "./Reveal";
 
-// Words wrapped in *asterisks* are highlighted in the brand blue.
-const TEXT =
-  "Vhonani Tech is a technology company that helps businesses grow through *smart* *software,* *reliable* *cloud* *infrastructure* and *practical* *automation.* We combine local market knowledge with technical expertise to turn complex challenges into simple, scalable solutions — so our clients can focus on what they do best.";
-
-const WORDS = TEXT.split(" ").map((w) => ({
-  text: w.replace(/\*/g, ""),
-  accent: w.startsWith("*"),
-}));
-
-export default function About() {
+export default function About({ lang, dict }: { lang: Locale; dict: Dictionary["about"] }) {
   const textRef = useRef<HTMLParagraphElement>(null);
+
+  // Words wrapped in *asterisks* are highlighted in the brand orange.
+  const plain = dict.text.replace(/\*/g, "");
+  const words = dict.text.split(" ").map((w) => ({
+    text: w.replace(/\*/g, ""),
+    accent: w.startsWith("*"),
+  }));
 
   // Scroll progress (0 → 1) of the paragraph through the viewport, written to a CSS variable.
   useEffect(() => {
@@ -50,26 +50,21 @@ export default function About() {
 
   return (
     <section id="about" className="w-full bg-white px-4 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-        <Reveal className="lg:col-span-3">
-          <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-            <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden="true" />
-            About us
-          </p>
-        </Reveal>
+      <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        
 
-        <div className="lg:col-span-9">
+        <div className="mt-8">
           <p
             ref={textRef}
-            aria-label={TEXT.replace(/\*/g, "")}
-            className="font-heading text-[clamp(1.5rem,2.9vw,2.75rem)] leading-[1.2] font-medium tracking-[-0.02em]"
-            style={{ "--p": 0, "--n": WORDS.length } as CSSProperties}
+            aria-label={plain}
+            className="font-heading text-[clamp(1.25rem,2.1vw,2rem)] leading-[1.35] font-medium tracking-[-0.015em] text-balance"
+            style={{ "--p": 0, "--n": words.length } as CSSProperties}
           >
-            {WORDS.map((w, i) => (
+            {words.map((w, i) => (
               <span
                 key={i}
                 aria-hidden="true"
-                className={`transition-opacity duration-150 ${w.accent ? "text-brand-500" : "text-zinc-900"}`}
+                className={`transition-opacity duration-150 ${w.accent ? "text-orange-500" : "text-zinc-900"}`}
                 style={{ opacity: `clamp(0.14, calc(var(--p) * (var(--n) + 4) - ${i}), 1)` }}
               >
                 {w.text}{" "}
@@ -79,10 +74,10 @@ export default function About() {
 
           <Reveal delay={150}>
             <Link
-              href="/about"
-              className="group mt-12 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-zinc-900 transition hover:border-brand-500 hover:text-brand-600"
+              href={localize(lang, "/about")}
+              className="group mt-10 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-zinc-900 transition hover:border-orange-500 hover:text-orange-600"
             >
-              More about Vhonani Tech
+              {dict.more}
               <svg
                 width="16"
                 height="16"
