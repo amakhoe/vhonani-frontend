@@ -169,8 +169,6 @@ const en = {
       "A technology partner helping startups and growing businesses design, build and scale modern digital products — fast and reliably.",
     company: "Company",
     services: "Services",
-    newsletter: "Newsletter",
-    newsletterText: "Get tech tips, product updates and insights on growing your business with smarter technology.",
     companyLinks: [
       { label: "Home", href: "/" },
       { label: "About us", href: "/about" },
@@ -192,12 +190,6 @@ const en = {
       { label: "Cookies", href: "/cookies" },
     ],
     rights: "All rights reserved.",
-  },
-  newsletter: {
-    emailLabel: "Email address",
-    placeholder: "Email address",
-    subscribe: "Subscribe",
-    thanks: "Thanks for subscribing! Check your inbox soon.",
   },
 };
 

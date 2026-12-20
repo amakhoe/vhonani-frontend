@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Check() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-orange-500">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-accent">
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );
@@ -53,8 +53,8 @@ export default async function ServicesPage() {
         <AnimatedBackground />
 
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <span className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[12px] font-medium text-white/80 backdrop-blur-md ${fadeIn(0)}`}>
-            <span className="h-1.5 w-1.5 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(251,146,60,0.9)]" />
+          <span className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[12px] font-medium text-white/80 backdrop-blur-md ${fadeIn(0)}`}>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(10,132,255,0.9)]" />
             {t.eyebrow}
           </span>
           <h1 className={`mt-6 text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.05] font-medium tracking-[-0.035em] text-balance text-white ${fadeIn(120)}`}>
@@ -66,7 +66,7 @@ export default async function ServicesPage() {
           <div className={`mt-10 flex flex-wrap items-center justify-center gap-3 ${fadeIn(360)}`}>
             <Link
               href={contact}
-              className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-orange-600 px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:shadow-xl hover:shadow-orange-600/40"
+              className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-accent to-accent-hover px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-accent-hover/30 transition hover:shadow-xl hover:shadow-accent-hover/40"
             >
               {t.primaryCta}
               <ArrowRight />
@@ -85,7 +85,7 @@ export default async function ServicesPage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="block rounded-full border border-white/10 px-4 py-1.5 text-[12px] text-white/60 transition hover:border-orange-400/60 hover:text-white"
+                  className="block rounded-full border border-white/10 px-4 py-1.5 text-[12px] text-white/60 transition hover:border-accent/60 hover:text-white"
                 >
                   {s.title}
                 </a>
@@ -117,10 +117,10 @@ export default async function ServicesPage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <span className="font-heading text-[13px] font-semibold tracking-wider text-orange-500">
+                <span className="font-mono text-[13px] font-medium tracking-wider text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h2 className="mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight font-medium tracking-[-0.02em] text-zinc-900">
+                <h2 className="mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
                   {s.title}
                 </h2>
                 <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-600">{s.description}</p>
@@ -134,7 +134,7 @@ export default async function ServicesPage() {
                 </ul>
                 <Link
                   href={contact}
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-zinc-900 transition hover:border-orange-500 hover:text-orange-600"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-ink transition hover:border-accent hover:text-accent-hover"
                 >
                   {t.itemCta}
                   <ArrowRight />
@@ -147,14 +147,14 @@ export default async function ServicesPage() {
 
       {/* ---------- Process ---------- */}
       <section
-        className="w-full bg-[#1c1c1c] px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
+        className="w-full bg-ink px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
         style={{
           backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       >
         <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="text-[12px] font-semibold uppercase tracking-wider text-orange-400">{t.processEyebrow}</span>
+          <span className="font-mono text-[12px] font-medium uppercase tracking-wider text-accent">{t.processEyebrow}</span>
           <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-medium tracking-[-0.02em] text-white">
             {t.processTitle}
           </h2>
@@ -164,12 +164,12 @@ export default async function ServicesPage() {
           {t.steps.map((step, i) => (
             <li key={step.title}>
               <Reveal delay={i * 110} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-7 transition-colors hover:border-orange-500/40">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-7 transition-colors hover:border-accent/40">
                   <span
                     aria-hidden="true"
-                    className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-orange-500/0 blur-2xl transition-colors duration-500 group-hover:bg-orange-500/25"
+                    className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/0 blur-2xl transition-colors duration-500 group-hover:bg-accent/25"
                   />
-                  <span className="font-heading text-[40px] leading-none font-medium text-white/15">
+                  <span className="font-mono text-[40px] leading-none font-medium text-white/15">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-6 text-[20px] font-medium text-white">{step.title}</h3>

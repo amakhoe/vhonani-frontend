@@ -22,7 +22,7 @@ export default async function Projects() {
   return (
     <section
       id="projects"
-      className="w-full bg-[#1c1c1c] px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
+      className="w-full bg-ink px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
       style={{
         backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
         backgroundSize: "28px 28px",
@@ -60,20 +60,10 @@ export default async function Projects() {
                 />
 
                 <div className="relative p-7 sm:p-8">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-orange-400">{p.category}</span>
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-accent">{p.category}</span>
                   <h3 className="mt-2 text-[20px] font-medium tracking-[-0.01em] text-white">{p.name}</h3>
                   <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/80">{p.description}</p>
                 </div>
-
-                {/* Hover arrow */}
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-6 right-6 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-zinc-900 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7 17 17 7M8 7h9v9" />
-                  </svg>
-                </span>
               </Link>
             </Reveal>
           </li>

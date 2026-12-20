@@ -48,7 +48,7 @@ function LanguageSwitch({
     <div
       role="group"
       aria-label={label}
-      className={`flex items-center rounded-lg p-0.5 text-[11px] font-semibold uppercase ${
+      className={`flex items-center rounded-lg p-0.5 font-mono text-[11px] font-medium uppercase ${
         overHero ? "bg-white/10 backdrop-blur-md" : "bg-zinc-100"
       } ${className}`}
     >
@@ -65,11 +65,11 @@ function LanguageSwitch({
             className={`rounded-md px-2 py-1 transition-colors ${
               active
                 ? overHero
-                  ? "bg-white text-zinc-900"
-                  : "bg-white text-zinc-900 shadow-sm"
+                  ? "bg-white text-ink"
+                  : "bg-white text-ink shadow-sm"
                 : overHero
                   ? "text-white/75 hover:text-white"
-                  : "text-zinc-500 hover:text-zinc-900"
+                  : "text-zinc-500 hover:text-ink"
             }`}
           >
             {l}
@@ -134,7 +134,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
   const page = pathname.replace(/^\/(pt|en)/, "").replace(/\/$/, "");
   const darkHero = page === "" || page === "/services";
   const overHero = darkHero && !solid;
-  const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-orange-600";
+  const linkColor = overHero ? "text-white/90 hover:text-white" : "text-zinc-700 hover:text-accent-hover";
 
   return (
     <>
@@ -171,11 +171,11 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
                   solutionsOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
                 }`}
               >
-                <ul className="rounded-2xl border border-zinc-100 bg-white p-2 shadow-xl shadow-zinc-900/10">
+                <ul className="rounded-2xl border border-zinc-100 bg-white p-2 shadow-xl shadow-ink/10">
                   {dict.solutionItems.map((s) => (
                     <li key={s.href}>
-                      <Link href={localize(lang, s.href)} className="block rounded-xl px-4 py-3 transition-colors hover:bg-orange-50">
-                        <span className="block text-[13px] font-semibold text-zinc-900">{s.label}</span>
+                      <Link href={localize(lang, s.href)} className="block rounded-xl px-4 py-3 transition-colors hover:bg-accent-soft">
+                        <span className="block text-[13px] font-semibold text-ink">{s.label}</span>
                         <span className="block text-[11px] text-zinc-500">{s.description}</span>
                       </Link>
                     </li>
@@ -183,7 +183,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
                   <li className="mt-1 border-t border-zinc-100 pt-1">
                     <Link
                       href={localize(lang, "/services")}
-                      className="flex items-center justify-between rounded-xl px-4 py-3 text-[13px] font-semibold text-orange-600 transition-colors hover:bg-orange-50"
+                      className="flex items-center justify-between rounded-xl px-4 py-3 text-[13px] font-semibold text-accent-hover transition-colors hover:bg-accent-soft"
                     >
                       {dict.allServices}
                       <ChevronRight />
@@ -207,11 +207,11 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
               className={`hidden items-center gap-2.5 rounded-xl py-1.5 pl-4 pr-1.5 text-[13px] font-semibold transition sm:inline-flex ${
                 overHero
                   ? "border border-white/10 bg-black/55 text-white backdrop-blur-md hover:bg-black/70"
-                  : "bg-linear-to-r from-orange-500 to-orange-600 text-white shadow-md shadow-orange-500/25 hover:shadow-lg hover:shadow-orange-500/30"
+                  : "bg-linear-to-r from-accent to-accent-hover text-white shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/30"
               }`}
             >
               {dict.talk}
-              <kbd className="flex h-6 w-6 items-center justify-center rounded-md bg-white/15 font-sans text-[11px] font-semibold">
+              <kbd className="flex h-6 w-6 items-center justify-center rounded-md bg-white/15 font-mono text-[11px] font-medium">
                 S
               </kbd>
             </Link>
@@ -246,30 +246,30 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
           }`}
         >
           <div className="space-y-1 px-4 pb-6 sm:px-8">
-            <p className="px-3 pt-2 font-heading text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+            <p className="px-3 pt-2 font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-400">
               {dict.solutions}
             </p>
             {dict.solutionItems.map((s) => (
               <Link
                 key={s.href}
                 href={localize(lang, s.href)}
-                className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50"
+                className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-accent-soft"
               >
                 {s.label}
               </Link>
             ))}
             <Link
               href={localize(lang, "/services")}
-              className="block rounded-xl px-3 py-2.5 text-[13px] font-semibold text-orange-600 hover:bg-orange-50"
+              className="block rounded-xl px-3 py-2.5 text-[13px] font-semibold text-accent-hover hover:bg-accent-soft"
             >
               {dict.allServices}
             </Link>
-            <Link href={contactHref} className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-orange-50">
+            <Link href={contactHref} className="block rounded-xl px-3 py-2.5 text-[13px] font-medium text-zinc-800 hover:bg-accent-soft">
               {dict.contacts}
             </Link>
             <Link
               href={contactHref}
-              className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-orange-500 to-orange-600 px-5 py-3 text-[13px] font-semibold text-white"
+              className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-accent to-accent-hover px-5 py-3 text-[13px] font-semibold text-white"
             >
               {dict.talk}
               <ChevronRight />

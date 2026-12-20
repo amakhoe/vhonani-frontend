@@ -9,7 +9,7 @@ import Reveal from "./Reveal";
 export default function About({ lang, dict }: { lang: Locale; dict: Dictionary["about"] }) {
   const textRef = useRef<HTMLParagraphElement>(null);
 
-  // Words wrapped in *asterisks* are highlighted in the brand orange.
+  // Words wrapped in *asterisks* are highlighted in the brand accent colour.
   const plain = dict.text.replace(/\*/g, "");
   const words = dict.text.split(" ").map((w) => ({
     text: w.replace(/\*/g, ""),
@@ -64,7 +64,7 @@ export default function About({ lang, dict }: { lang: Locale; dict: Dictionary["
               <span
                 key={i}
                 aria-hidden="true"
-                className={`transition-opacity duration-150 ${w.accent ? "text-orange-500" : "text-zinc-900"}`}
+                className={`transition-opacity duration-150 ${w.accent ? "text-accent" : "text-ink"}`}
                 style={{ opacity: `clamp(0.14, calc(var(--p) * (var(--n) + 4) - ${i}), 1)` }}
               >
                 {w.text}{" "}
@@ -75,7 +75,7 @@ export default function About({ lang, dict }: { lang: Locale; dict: Dictionary["
           <Reveal delay={150}>
             <Link
               href={localize(lang, "/about")}
-              className="group mt-10 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-zinc-900 transition hover:border-orange-500 hover:text-orange-600"
+              className="group mt-10 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-[13px] font-semibold text-ink transition hover:border-accent hover:text-accent-hover"
             >
               {dict.more}
               <svg

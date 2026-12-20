@@ -169,9 +169,6 @@ const pt: Dictionary = {
       "Um parceiro tecnológico que ajuda startups e empresas em crescimento a conceber, desenvolver e escalar produtos digitais modernos — com rapidez e fiabilidade.",
     company: "Empresa",
     services: "Serviços",
-    newsletter: "Newsletter",
-    newsletterText:
-      "Receba dicas de tecnologia, novidades e ideias para fazer crescer o seu negócio com tecnologia mais inteligente.",
     companyLinks: [
       { label: "Início", href: "/" },
       { label: "Sobre nós", href: "/about" },
@@ -193,12 +190,6 @@ const pt: Dictionary = {
       { label: "Cookies", href: "/cookies" },
     ],
     rights: "Todos os direitos reservados.",
-  },
-  newsletter: {
-    emailLabel: "Endereço de email",
-    placeholder: "Endereço de email",
-    subscribe: "Subscrever",
-    thanks: "Obrigado por subscrever! Verifique a sua caixa de entrada em breve.",
   },
 };
 

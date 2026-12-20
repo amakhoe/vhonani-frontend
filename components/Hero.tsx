@@ -86,7 +86,7 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 
   return (
     <section
-      className="relative isolate flex h-svh min-h-140 w-full items-end overflow-hidden bg-zinc-900"
+      className="relative isolate flex h-svh min-h-140 w-full items-end overflow-hidden bg-ink"
       aria-roledescription="carousel"
       aria-label={dict.carouselLabel}
     >

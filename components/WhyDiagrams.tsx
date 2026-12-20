@@ -8,8 +8,8 @@ const LABEL = "#9a9a94";
 
 const labelProps = {
   fill: LABEL,
-  fontSize: 8,
-  fontFamily: "Georgia, 'Times New Roman', serif",
+  fontSize: 7.5,
+  fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace",
   textAnchor: "middle" as const,
 };
 

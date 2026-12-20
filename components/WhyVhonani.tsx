@@ -62,7 +62,7 @@ export default function WhyVhonani({ dict }: { dict: Dictionary["why"] }) {
   };
 
   const arrowClass =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-900 disabled:pointer-events-none disabled:opacity-40";
+    "flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition hover:border-zinc-400 hover:text-ink disabled:pointer-events-none disabled:opacity-40";
 
   return (
     <section id="why" className="w-full bg-white px-4 py-20 sm:px-8 sm:py-24 lg:px-12">

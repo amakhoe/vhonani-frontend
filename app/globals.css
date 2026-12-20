@@ -1,15 +1,24 @@
 @import "tailwindcss";
 
+/* Brand colours: white background, #101214 text, #0A84FF accent */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #101214;
+}
+
+@theme {
+  --color-ink: #101214;
+  --color-accent: #0a84ff;
+  --color-accent-hover: #0070e0; /* darker accent for hovers and gradients */
+  --color-accent-soft: #eaf3ff; /* light accent tint for hover backgrounds */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -60,13 +69,6 @@
     50% {
       transform: translateX(4px);
     }
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
   }
 }
 

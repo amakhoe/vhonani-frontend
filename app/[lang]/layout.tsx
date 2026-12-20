@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Montserrat, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 
-// Body text
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+// Text and headings
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-// Titles / headings
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// Labels, numbers and other technical details
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={lang === "pt" ? "pt-MZ" : "en"}
-      className={`${montserrat.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <Navbar lang={lang} dict={dict.nav} homeLabel={dict.logo.homeLabel} />
