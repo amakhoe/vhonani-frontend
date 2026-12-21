@@ -90,11 +90,14 @@ body {
       opacity 0.9s ease-out,
       transform 1.1s var(--ease-reveal);
   }
-  .image-reveal > div {
+  /* A cover in the frame's colour draws back. Clipping the picture instead would delay its loading. */
+  .image-reveal::after {
+    content: "";
     position: absolute;
     inset: 0;
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 1.3s var(--ease-reveal);
+    background: inherit;
+    transform-origin: bottom;
+    transition: transform 1.3s var(--ease-reveal);
   }
   .image-reveal img {
     transform: scale(1.18);
@@ -118,8 +121,8 @@ body {
     opacity: 1;
     transform: none;
   }
-  .image-reveal[data-in] > div {
-    clip-path: inset(0);
+  .image-reveal[data-in]::after {
+    transform: scaleY(0);
   }
 }
 
@@ -139,6 +142,128 @@ body {
   from {
     opacity: 0;
     transform: translateY(1.5rem);
+  }
+}
+
+/* ---------- Parallax ---------- */
+/* .parallax marks what is measured as it crosses the screen; the .parallax-* elements inside move with it.
+   They use translate/scale, so they add to the reveals above (which use transform).
+   Browsers without scroll-driven animations show everything in place, without movement. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root {
+      --px: 0.5; /* strength: half on small screens */
+    }
+    @media (min-width: 64rem) {
+      :root {
+        --px: 1;
+      }
+    }
+
+    .parallax {
+      view-timeline-name: --parallax;
+    }
+    .parallax-drift,
+    .parallax-rise,
+    .parallax-sink,
+    .parallax-under,
+    .parallax-image {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --parallax;
+    }
+    /* Floats past the rest, in place at mid-screen */
+    .parallax-drift {
+      animation-name: parallax-drift;
+    }
+    /* Arrives from below and settles */
+    .parallax-rise {
+      animation-name: parallax-rise;
+      animation-timing-function: ease-out;
+      animation-range: cover 0% cover 50%;
+    }
+    /* Page tops: stays behind while the next section slides over it */
+    .parallax-sink {
+      animation-name: parallax-sink;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    /* Uncovered by the section above as that one leaves */
+    .parallax-under {
+      animation-name: parallax-under;
+      animation-range: cover 0% cover 50%;
+    }
+    /* Picture moving inside its frame; the zoom keeps the edges covered */
+    .parallax-image {
+      scale: 1.16;
+      animation-name: parallax-image;
+    }
+  }
+}
+
+@keyframes parallax-drift {
+  from {
+    translate: 0 calc(var(--drift, 3rem) * var(--px));
+  }
+  to {
+    translate: 0 calc(var(--drift, 3rem) * var(--px) * -1);
+  }
+}
+@keyframes parallax-rise {
+  from {
+    translate: 0 calc(var(--drift, 6rem) * var(--px));
+  }
+}
+@keyframes parallax-sink {
+  to {
+    translate: 0 calc(var(--drift, 12rem) * var(--px));
+  }
+}
+@keyframes parallax-under {
+  from {
+    translate: 0 calc(var(--drift, 10rem) * var(--px) * -1);
+  }
+}
+@keyframes parallax-image {
+  from {
+    translate: 0 -7.5%;
+  }
+  to {
+    translate: 0 7.5%;
+  }
+}
+
+/* ---------- Liquid glass cursor ---------- */
+.glass-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  -webkit-backdrop-filter: saturate(1.3) brightness(1.06);
+  backdrop-filter: saturate(1.3) brightness(1.06);
+  /* Light from the top left; the dark lines keep the rim visible on sand */
+  background: radial-gradient(circle at 30% 22%, rgb(255 255 255 / 0.28), transparent 42%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    inset 3px 3px 6px -2px rgb(255 255 255 / 0.75),
+    inset -3px -3px 7px -2px rgb(255 255 255 / 0.45),
+    inset 0 0 14px rgb(16 18 20 / 0.12),
+    0 0 0 0.5px rgb(16 18 20 / 0.18),
+    0 8px 24px -6px rgb(16 18 20 / 0.28);
+}
+.glass-cursor[data-bend] {
+  backdrop-filter: url(#glass-lens) blur(0.4px) saturate(1.3) brightness(1.04);
+}
+.glass-cursor[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .glass-cursor {
+    display: none;
   }
 }
 

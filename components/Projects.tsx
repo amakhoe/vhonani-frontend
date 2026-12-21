@@ -43,12 +43,14 @@ export default async function Projects() {
           const { image, url } = PROJECTS[i];
           return (
             <li key={p.name} className="mb-12 border-b border-zinc-200 pb-12 last:mb-0">
-              <article className="grid gap-x-8 gap-y-8 lg:grid-cols-3">
-                <ImageReveal className="relative aspect-8/5 overflow-hidden bg-zinc-100 lg:col-span-2">
-                  <Image src={image} alt={p.alt} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
+              <article className="parallax grid gap-x-8 gap-y-8 lg:grid-cols-3">
+                <ImageReveal className="parallax relative aspect-8/5 overflow-hidden bg-zinc-100 lg:col-span-2">
+                  <div className="parallax-image absolute inset-0">
+                    <Image src={image} alt={p.alt} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
+                  </div>
                 </ImageReveal>
 
-                <Reveal delay={150}>
+                <Reveal delay={150} className="parallax-drift [--drift:0rem] lg:[--drift:2.5rem]">
                   <p className="inline-block bg-zinc-100 px-2 py-1 font-mono text-xs tracking-[0.08em] uppercase">
                     {t.caseLabel} {two(i + 1)}/{two(t.items.length)}
                   </p>

@@ -7,15 +7,11 @@ import SectionLabel from "@/components/SectionLabel";
 import TextReveal from "@/components/TextReveal";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { COMPANY_SOCIALS, EMAIL, PHONE } from "@/lib/company";
-import { pageAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { contactPage: t } = await getDictionary();
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: pageAlternates(await getLocale(), "/contact"),
-  };
+  return pageMetadata(await getLocale(), "/contact", t.metaTitle, t.metaDescription);
 }
 
 const LINK = "transition-colors hover:text-accent-hover";

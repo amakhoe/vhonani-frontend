@@ -9,8 +9,8 @@ export default function Wordmark() {
   const { width, capHeight, descent, d } = WORDMARK;
   const top = capHeight * 0.9;
   return (
-    <div ref={ref} data-in={inView || undefined} aria-hidden="true" className="-mt-px overflow-hidden">
-      <svg viewBox={`0 ${-top} ${width} ${top + descent}`} className="wordmark-drop block w-full text-ink">
+    <div ref={ref} data-in={inView || undefined} aria-hidden="true" className="parallax -mt-px overflow-clip">
+      <svg viewBox={`0 ${-top} ${width} ${top + descent}`} className="wordmark-drop parallax-under block [--drift:7rem] w-full text-ink">
         <path d={d} fill="currentColor" />
       </svg>
     </div>

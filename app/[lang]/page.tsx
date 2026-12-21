@@ -8,10 +8,11 @@ import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import WhyVhonani from "@/components/WhyVhonani";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { pageAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: pageAlternates(await getLocale(), "/") };
+  const { meta } = await getDictionary();
+  return pageMetadata(await getLocale(), "/", meta.title, meta.description);
 }
 
 export default async function Home() {

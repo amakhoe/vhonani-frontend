@@ -6,15 +6,11 @@ import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import TextReveal from "@/components/TextReveal";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
-import { pageAlternates } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { servicesPage: t } = await getDictionary();
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: pageAlternates(await getLocale(), "/services"),
-  };
+  return pageMetadata(await getLocale(), "/services", t.metaTitle, t.metaDescription);
 }
 
 function Check() {
@@ -32,6 +28,9 @@ function ArrowRight() {
     </svg>
   );
 }
+
+// Process cards: each arrives from a little further down than the one before
+const RISE = ["[--drift:2rem]", "[--drift:4rem]", "[--drift:6rem]", "[--drift:8rem]"];
 
 // Staggered entrance (written out in full so Tailwind can detect the classes)
 const FADE_IN = {
@@ -52,10 +51,10 @@ export default async function ServicesPage() {
     <main className="flex flex-1 flex-col">
       <JsonLd lang={lang} page="/services" />
       {/* ---------- Hero with animated background ---------- */}
-      <section className="relative isolate flex min-h-[82svh] w-full items-center overflow-hidden px-4 pb-20 pt-32 sm:px-8 lg:px-12">
+      <section className="parallax relative isolate flex min-h-[82svh] w-full items-center overflow-clip px-4 pb-20 pt-32 sm:px-8 lg:px-12">
         <AnimatedBackground />
 
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <div className="parallax-sink mx-auto flex max-w-4xl flex-col items-center text-center">
           <span className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[12px] font-medium text-white/80 backdrop-blur-md ${fadeIn(0)}`}>
             <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(10,132,255,0.9)]" />
             {t.eyebrow}
@@ -108,14 +107,16 @@ export default async function ServicesPage() {
               className="grid scroll-mt-24 items-center gap-10 lg:grid-cols-2 lg:gap-16"
             >
               <Reveal className={i % 2 ? "lg:order-2" : ""}>
-                <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-zinc-100">
-                  <Image
-                    src={`/services/${s.id}.jpg`}
-                    alt={s.alt}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
-                  />
+                <div className="parallax relative aspect-4/3 overflow-clip rounded-3xl bg-zinc-100">
+                  <div className="parallax-image absolute inset-0">
+                    <Image
+                      src={`/services/${s.id}.jpg`}
+                      alt={s.alt}
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
+                    />
+                  </div>
                 </div>
               </Reveal>
 
@@ -148,7 +149,7 @@ export default async function ServicesPage() {
 
       {/* ---------- Process ---------- */}
       <section
-        className="w-full bg-ink px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
+        className="parallax w-full overflow-clip bg-ink px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
         style={{
           backgroundImage: "radial-gradient(rgba(240,235,229,0.07) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
@@ -161,7 +162,7 @@ export default async function ServicesPage() {
 
         <ol className="mx-auto mt-14 grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.steps.map((step, i) => (
-            <li key={step.title}>
+            <li key={step.title} className={`parallax-rise ${RISE[i]}`}>
               <Reveal delay={i * 110} className="h-full">
                 <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-7 transition-colors hover:border-accent/40">
                   <span

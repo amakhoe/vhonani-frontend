@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
+import { PAGES, SITE_URL, type Page } from "./seo";
 
-/** Public address of the site. Every absolute URL (sitemap, canonical, JSON-LD, llms.txt, MCP) is built from it. */
-export const SITE_URL = "https://vhonanitech.com";
-
-/** Every page, without its locale prefix. Add new pages here so the sitemap, llms.txt and Markdown pick them up. */
-export const PAGES = ["/", "/services", "/contact"] as const;
-export type Page = (typeof PAGES)[number];
+// Site address and page list live in lib/seo.ts; these are the helpers the agent-facing routes build on.
+export { PAGES, SITE_URL, type Page };
 
 export const isPage = (value: string): value is Page => (PAGES as readonly string[]).includes(value);
 
@@ -17,18 +13,6 @@ export const pagePath = (lang: Locale, page: Page) => `/${lang}${page === "/" ? 
 export const markdownPath = (lang: Locale, page: Page) => `${pagePath(lang, page)}.md`;
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
-
-/** Canonical URL plus the same page in every language, for a page's `metadata.alternates`. */
-export function pageAlternates(lang: Locale, page: Page): Metadata["alternates"] {
-  return {
-    canonical: pagePath(lang, page),
-    languages: {
-      ...Object.fromEntries(locales.map((l) => [l === "pt" ? "pt-MZ" : l, pagePath(l, page)])),
-      "x-default": pagePath(defaultLocale, page),
-    },
-    types: { "text/markdown": markdownPath(lang, page) },
-  };
-}
 
 /** The read-only MCP server and its Server Card. */
 export const MCP_ENDPOINT = absoluteUrl("/api/mcp");
