@@ -9,43 +9,61 @@ const pt: Dictionary = {
   logo: { homeLabel: "Página inicial da Vhonani Tech" },
   nav: {
     mainLabel: "Principal",
-    solutions: "Soluções",
-    contacts: "Contactos",
-    talk: "Fale com a Vhonani",
+    home: "Início",
+    projects: "Projetos",
+    studio: "Estúdio",
+    reachUs: "Contacte-nos",
+    talk: "Vamos Conversar",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     language: "Idioma",
-    allServices: "Ver todos os serviços",
-    solutionItems: [
-      { label: "Desenvolvimento Web", href: "/services#web", description: "Websites e aplicações web rápidos e modernos" },
-      { label: "Aplicações Móveis", href: "/services#mobile", description: "Apps iOS e Android que as pessoas adoram" },
-      { label: "Soluções Cloud", href: "/services#cloud", description: "Infraestrutura escalável e segura" },
-      { label: "Consultoria em TI", href: "/services#consulting", description: "Estratégia e suporte para a sua tecnologia" },
-    ],
   },
   hero: {
-    carouselLabel: "Destaques da Vhonani Tech",
-    title: "Impulsionamos empresas com tecnologia e automação",
-    subtitle:
-      "A Vhonani Tech une o conhecimento do mercado local à experiência técnica para ajudar empresas de todos os setores a continuar a avançar.",
-    slides: [
-      { label: "Cidades inteligentes", alt: "Vista aérea de uma cidade costeira ao pôr do sol" },
-      { label: "Crescimento empresarial", alt: "Horizonte de uma cidade ao fim da tarde visto de cima" },
-      { label: "Redes conectadas", alt: "Luzes de cidades no planeta vistas do espaço" },
-      { label: "Sistemas empresariais", alt: "Torres de escritórios em vidro a erguer-se no céu" },
-    ],
+    badge: "Marca e Narrativa Visual",
+    titleLines: ["Damos forma a", "narrativas visuais,", "um pixel de cada vez."],
+    subtitle: "Transformamos visão em realidade com dedicação, movimento e uma busca incessante pela beleza.",
+    cta: "fale connosco",
   },
   about: {
     text: "A Vhonani Tech é uma empresa de tecnologia que ajuda negócios a crescer com *software* *inteligente,* *infraestrutura* *cloud* *fiável* e *automação* *prática.* Unimos o conhecimento do mercado local à experiência técnica para transformar desafios complexos em soluções simples e escaláveis — para que os nossos clientes se possam concentrar no que fazem de melhor.",
     more: "Saiba mais sobre a Vhonani Tech",
   },
   services: {
-    eyebrow: "O que fazemos",
-    title: "Serviços pensados para o seu negócio",
-    subtitle:
-      "Um só parceiro para toda a sua jornada digital: planeamos, desenvolvemos e apoiamos a tecnologia que mantém a sua operação em movimento.",
-    more: "Saiba mais",
-    all: "Ver todos os serviços",
+    eyebrow: "Os nossos serviços",
+    title: "Tecnologia para *fazer o seu negócio avançar*",
+    itemLabel: "Serviço",
+    items: [
+      {
+        title: "Automação Empresarial",
+        description: "Simplificamos processos e automatizamos tarefas para que a sua equipa se concentre no que faz o negócio avançar.",
+        tags: ["Processos", "Eficiência"],
+      },
+      {
+        title: "Desenvolvimento de Software",
+        description: "Criamos aplicações à medida dos seus desafios, da ideia à implementação e evolução do produto.",
+        tags: ["Aplicações", "Soluções à medida"],
+      },
+      {
+        title: "Integração de Sistemas",
+        description: "Conectamos ferramentas, dados e plataformas para que a informação circule e os seus sistemas trabalhem em conjunto.",
+        tags: ["APIs", "Dados conectados"],
+      },
+      {
+        title: "Produtos SaaS",
+        description: "Desenvolvemos produtos na nuvem que acompanham o crescimento do seu negócio e simplificam o dia a dia.",
+        tags: ["Nuvem", "Escalabilidade"],
+      },
+      {
+        title: "Consultoria em Inteligência Artificial",
+        description: "Identificamos oportunidades e definimos como aplicar inteligência artificial aos desafios reais da sua empresa.",
+        tags: ["Estratégia", "Adoção de IA"],
+      },
+      {
+        title: "Desenvolvimento de Agentes de IA",
+        description: "Criamos agentes que usam as suas ferramentas e dados para executar tarefas, com supervisão nos pontos importantes.",
+        tags: ["Agentes inteligentes", "Automação"],
+      },
+    ],
   },
   projects: {
     title: "Os nossos projetos",
@@ -169,35 +187,24 @@ const pt: Dictionary = {
     ],
   },
   footer: {
-    ctaTitle: "Vamos construir a tecnologia que o seu negócio merece",
-    ctaText:
-      "De websites e aplicações móveis à infraestrutura cloud e suporte de TI, a Vhonani Tech transforma as suas ideias em soluções digitais fiáveis.",
-    ctaButton: "Inicie o Seu Projeto",
-    tagline:
-      "Um parceiro tecnológico que ajuda startups e empresas em crescimento a conceber, desenvolver e escalar produtos digitais modernos — com rapidez e fiabilidade.",
-    company: "Empresa",
-    services: "Serviços",
-    companyLinks: [
+    headline: ["Eleve a sua marca","connosco e sinta","a diferença."],
+    cta: "Marcar uma chamada",
+    important: "Importante",
+    importantLinks: [
       { label: "Início", href: "/" },
-      { label: "Sobre nós", href: "/about" },
-      { label: "Projetos", href: "/projects" },
-      { label: "Blog", href: "/blog" },
-      { label: "Carreiras", href: "/careers" },
+      { label: "Serviços", href: "/services" },
+      { label: "Portefólio", href: "/#projects" },
+      { label: "Sobre nós", href: "/#about" },
+      { label: "Porquê a Vhonani", href: "/#why" },
     ],
-    serviceLinks: [
-      { label: "Desenvolvimento Web", href: "/services#web" },
-      { label: "Aplicações Móveis", href: "/services#mobile" },
-      { label: "Soluções Cloud", href: "/services#cloud" },
-      { label: "Consultoria em TI", href: "/services#consulting" },
-      { label: "Contacto", href: "/contact" },
-    ],
+    legal: "Legal",
     legalLinks: [
-      { label: "Política de Privacidade", href: "/privacy" },
-      { label: "Termos de Serviço", href: "/terms" },
-      { label: "Segurança", href: "/security" },
-      { label: "Cookies", href: "/cookies" },
+      { label: "Termos e condições", href: "/terms" },
+      { label: "Política de privacidade", href: "/privacy" },
+      { label: "Contacte-nos", href: "mailto:info@vhonanitech.com" },
     ],
-    rights: "Todos os direitos reservados.",
+    follow: "Siga-nos",
+    rights: "Todos os direitos reservados",
   },
 };
 

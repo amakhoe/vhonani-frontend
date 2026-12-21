@@ -7,31 +7,20 @@ const en = {
   logo: { homeLabel: "Vhonani Tech home" },
   nav: {
     mainLabel: "Main",
-    solutions: "Solutions",
-    contacts: "Contacts",
-    talk: "Talk to Vhonani",
+    home: "Home",
+    projects: "Projects",
+    studio: "Studio",
+    reachUs: "Reach Us",
+    talk: "Let's Talk",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Language",
-    allServices: "View all services",
-    solutionItems: [
-      { label: "Web Development", href: "/services#web", description: "Fast, modern websites & web apps" },
-      { label: "Mobile Apps", href: "/services#mobile", description: "iOS & Android apps people love" },
-      { label: "Cloud Solutions", href: "/services#cloud", description: "Scalable, secure infrastructure" },
-      { label: "IT Consulting", href: "/services#consulting", description: "Strategy & support for your tech" },
-    ],
   },
   hero: {
-    carouselLabel: "Vhonani Tech highlights",
-    title: "We power businesses with technology and automation",
-    subtitle:
-      "Vhonani Tech combines local market knowledge with technical expertise to help businesses in every sector keep moving forward.",
-    slides: [
-      { label: "Smart cities", alt: "Aerial view of a coastal city at sunset" },
-      { label: "Business growth", alt: "City skyline at golden hour seen from above" },
-      { label: "Connected networks", alt: "City lights across the planet seen from space" },
-      { label: "Enterprise systems", alt: "Glass office towers rising into the sky" },
-    ],
+    badge: "Brand & Visual Storytelling",
+    titleLines: ["Shaping visual", "narratives,", "one pixel at a time."],
+    subtitle: "Turning vision into reality through craft, motion, and an endless pursuit of beauty.",
+    cta: "talk to us",
   },
   about: {
     // Words wrapped in *asterisks* are highlighted in the brand orange.
@@ -39,12 +28,42 @@ const en = {
     more: "More about Vhonani Tech",
   },
   services: {
-    eyebrow: "What we do",
-    title: "Services built around your business",
-    subtitle:
-      "One partner for your whole digital journey: we plan, build and support the technology that keeps your operation moving.",
-    more: "Learn more",
-    all: "View all services",
+    eyebrow: "Our services",
+    // The *marked* part of the title is shown in bright white
+    title: "Technology to *move your business forward*",
+    itemLabel: "Service",
+    items: [
+      {
+        title: "Business Automation",
+        description: "We simplify processes and automate tasks so your team can focus on what moves the business forward.",
+        tags: ["Processes", "Efficiency"],
+      },
+      {
+        title: "Software Development",
+        description: "We build applications tailored to your challenges, from the first idea to launch and product evolution.",
+        tags: ["Applications", "Tailored solutions"],
+      },
+      {
+        title: "Systems Integration",
+        description: "We connect tools, data and platforms so information flows and your systems work together.",
+        tags: ["APIs", "Connected data"],
+      },
+      {
+        title: "SaaS Products",
+        description: "We develop cloud products that keep up with your business growth and simplify the day to day.",
+        tags: ["Cloud", "Scalability"],
+      },
+      {
+        title: "Artificial Intelligence Consulting",
+        description: "We identify opportunities and define how to apply artificial intelligence to your company's real challenges.",
+        tags: ["Strategy", "AI adoption"],
+      },
+      {
+        title: "AI Agent Development",
+        description: "We create agents that use your tools and data to carry out tasks, with supervision at the points that matter.",
+        tags: ["Intelligent agents", "Automation"],
+      },
+    ],
   },
   // TODO: confirm each project's category and description with the product owners.
   projects: {
@@ -169,35 +188,24 @@ const en = {
     ] as { title: string; text: string; labels: string[] }[],
   },
   footer: {
-    ctaTitle: "Let's build the technology your business deserves",
-    ctaText:
-      "From custom websites and mobile apps to cloud infrastructure and IT support, Vhonani Tech turns your ideas into reliable digital solutions.",
-    ctaButton: "Start Your Project",
-    tagline:
-      "A technology partner helping startups and growing businesses design, build and scale modern digital products — fast and reliably.",
-    company: "Company",
-    services: "Services",
-    companyLinks: [
+    headline: ["Elevate your brand with","us and experience the","difference."],
+    cta: "Book a call",
+    important: "Important",
+    importantLinks: [
       { label: "Home", href: "/" },
-      { label: "About us", href: "/about" },
-      { label: "Our Work", href: "/projects" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
+      { label: "Services", href: "/services" },
+      { label: "Portfolio", href: "/#projects" },
+      { label: "About", href: "/#about" },
+      { label: "Why Vhonani", href: "/#why" },
     ],
-    serviceLinks: [
-      { label: "Web Development", href: "/services#web" },
-      { label: "Mobile Apps", href: "/services#mobile" },
-      { label: "Cloud Solutions", href: "/services#cloud" },
-      { label: "IT Consulting", href: "/services#consulting" },
-      { label: "Contact", href: "/contact" },
-    ],
+    legal: "Legal",
     legalLinks: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Security", href: "/security" },
-      { label: "Cookies", href: "/cookies" },
+      { label: "Terms & conditions", href: "/terms" },
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Contact us", href: "mailto:info@vhonanitech.com" },
     ],
-    rights: "All rights reserved.",
+    follow: "Follow us",
+    rights: "All rights reserved",
   },
 };
 

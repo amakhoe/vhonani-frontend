@@ -18,6 +18,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-geist: var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -32,43 +33,10 @@
   }
 }
 
-@theme {
-  --animate-blob: blob 14s ease-in-out infinite;
-  --animate-blob-slow: blob 20s ease-in-out infinite reverse;
-  --animate-gradient: gradient-shift 10s ease infinite;
-  --animate-nudge: nudge 1.6s ease-in-out infinite;
-
-  @keyframes blob {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(60px, -40px) scale(1.15);
-    }
-    66% {
-      transform: translate(-40px, 30px) scale(0.9);
-    }
-  }
-
-  @keyframes gradient-shift {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  @keyframes nudge {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    50% {
-      transform: translateX(4px);
-    }
+/* Footer: the 1326 × 1186 desktop composition (everything else gets the stacked layout) */
+@custom-variant desk {
+  @media (min-width: 960px) and (orientation: landscape) and (not (pointer: coarse)) {
+    @slot;
   }
 }
 
@@ -78,48 +46,23 @@ body {
   font-family: var(--font-sans);
 }
 
-/* ---------- Hero slideshow ("video" effect) ---------- */
-@keyframes kenburns {
-  from {
-    transform: scale(1.06) translate3d(var(--kb-x0, 0%), var(--kb-y0, 0%), 0);
-  }
-  to {
-    transform: scale(1.2) translate3d(var(--kb-x1, 0%), var(--kb-y1, 0%), 0);
-  }
-}
-
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  20% {
-    transform: translate(-3%, 2%);
-  }
-  40% {
-    transform: translate(2%, -3%);
-  }
-  60% {
-    transform: translate(-2%, -1%);
-  }
-  80% {
-    transform: translate(3%, 3%);
-  }
-}
-
-@keyframes slide-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
+/* ---------- Services page hero text entrance ---------- */
 @keyframes hero-in {
   from {
     opacity: 0;
     transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Hero text entrance ---------- */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -181,8 +124,45 @@ body {
   [data-animated-bg] * {
     animation: none !important;
   }
-  [data-kenburns] {
+}
+
+/* ---------- Footer entrance ---------- */
+/* Paused on the first frame until FooterStage sets data-in; --d is each element's delay. */
+@utility foot-rise {
+  animation: foot-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards paused;
+}
+@utility foot-up {
+  animation: foot-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards paused;
+}
+@utility foot-fade {
+  animation: foot-fade 0.6s ease var(--d, 0s) backwards paused;
+}
+
+[data-in] :is([class*="foot-rise"], [class*="foot-up"], [class*="foot-fade"]) {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  footer :is([class*="foot-rise"], [class*="foot-up"], [class*="foot-fade"]) {
     animation: none !important;
-    transform: scale(1.06);
+  }
+}
+
+@keyframes foot-rise {
+  from {
+    transform: translateY(101%);
+  }
+}
+
+@keyframes foot-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes foot-fade {
+  from {
+    opacity: 0;
   }
 }
