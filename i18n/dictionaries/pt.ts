@@ -158,6 +158,21 @@ const pt: Dictionary = {
       { title: "Acompanhar", text: "Lançamos, monitorizamos e continuamos a melhorar a solução à medida que o seu negócio cresce." },
     ],
   },
+  contactPage: {
+    metaTitle: "Contacto | Vhonani Tech, Lda",
+    metaDescription:
+      "Fale com a Vhonani Tech, Lda por email ou telefone sobre software, automação ou inteligência artificial para o seu negócio. Sediada em Moçambique; respondemos em português ou inglês.",
+    eyebrow: "Contacto",
+    title: "Vamos falar sobre o seu projeto.",
+    subtitle:
+      "Conte-nos o que quer construir ou melhorar. Fala diretamente com os fundadores, em português ou inglês.",
+    emailLabel: "Email",
+    phoneLabel: "Telefone",
+    locationLabel: "Localização",
+    location: "Moçambique",
+    socialLabel: "Redes sociais",
+    button: "Marcar uma chamada",
+  },
   why: {
     title: ["A tecnologia certa. Uma equipa próxima.", "Resultados que fazem o seu negócio avançar."],
     prev: "Anterior",
@@ -232,7 +247,7 @@ const pt: Dictionary = {
       { label: "Serviços", href: "/services" },
       { label: "Sobre nós", href: "/#about" },
       { label: "Processo", href: "/#process" },
-      { label: "Fundadores", href: "/#founders" },
+      { label: "Contacto", href: "/contact" },
     ],
     cta: "Marcar uma chamada",
     based: "Sediada em Moçambique.",

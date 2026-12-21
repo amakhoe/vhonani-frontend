@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import AnimatedBackground from "@/components/AnimatedBackground";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import TextReveal from "@/components/TextReveal";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
@@ -42,11 +43,13 @@ const FADE_IN = {
 const fadeIn = (delay: keyof typeof FADE_IN) => FADE_IN[delay];
 
 export default async function ServicesPage() {
+  const lang = await getLocale();
   const { servicesPage: t } = await getDictionary();
   const contact = "#contact"; // the call to action above the footer
 
   return (
     <main className="flex flex-1 flex-col">
+      <JsonLd lang={lang} page="/services" />
       {/* ---------- Hero with animated background ---------- */}
       <section className="parallax relative isolate flex min-h-[82svh] w-full items-center overflow-clip px-4 pb-20 pt-32 sm:px-8 lg:px-12">
         <AnimatedBackground />

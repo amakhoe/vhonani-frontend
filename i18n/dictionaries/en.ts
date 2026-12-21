@@ -157,6 +157,21 @@ const en = {
       { title: "Support", text: "We launch, monitor and keep improving the solution as your business grows." },
     ],
   },
+  contactPage: {
+    metaTitle: "Contact | Vhonani Tech, Lda",
+    metaDescription:
+      "Contact Vhonani Tech, Lda by email or phone to talk about software, automation or AI for your business. Based in Mozambique; we reply in Portuguese or English.",
+    eyebrow: "Contact",
+    title: "Let's talk about your project.",
+    subtitle:
+      "Tell us what you want to build or improve. You'll talk directly to the founders, in Portuguese or English.",
+    emailLabel: "Email",
+    phoneLabel: "Phone",
+    locationLabel: "Location",
+    location: "Mozambique",
+    socialLabel: "Social",
+    button: "Book a call",
+  },
   why: {
     title: ["The right technology. A team that's close by.", "Results that move your business forward."],
     prev: "Previous",
@@ -231,7 +246,7 @@ const en = {
       { label: "Services", href: "/services" },
       { label: "About", href: "/#about" },
       { label: "Process", href: "/#process" },
-      { label: "Founders", href: "/#founders" },
+      { label: "Contact", href: "/contact" },
     ],
     cta: "Book a call",
     based: "Based in Mozambique.",

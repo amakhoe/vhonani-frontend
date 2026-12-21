@@ -6,8 +6,8 @@ export const SITE_URL = "https://vhonanitech.com";
 export const SITE_NAME = "Vhonani Tech";
 
 /** Every indexable page, without the language prefix. Add new pages here so they reach the sitemap. */
-export const PAGES = ["/", "/services"] as const;
-type Page = (typeof PAGES)[number];
+export const PAGES = ["/", "/services", "/contact"] as const;
+export type Page = (typeof PAGES)[number];
 
 /** The same page in each language. "x-default" is the unprefixed address, which picks the visitor's language. */
 export const languageUrls = (page: Page) => ({
@@ -25,7 +25,8 @@ export function pageMetadata(lang: Locale, page: Page, title: string, descriptio
   return {
     title,
     description,
-    alternates: { canonical: url, languages: languageUrls(page) },
+    // text/markdown: the same page as Markdown, for AI agents (app/api/markdown)
+    alternates: { canonical: url, languages: languageUrls(page), types: { "text/markdown": `${url}.md` } },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
