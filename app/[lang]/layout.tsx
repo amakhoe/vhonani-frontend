@@ -5,8 +5,11 @@ import Cta from "@/components/Cta";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import WebMcpTools from "@/components/WebMcpTools";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { agentData } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
 // Text and headings (variable: every weight in one file)
 const aspekta = localFont({
@@ -34,10 +37,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = await getDictionary();
+  // Each page sets its own canonical URL and language versions (pageAlternates in lib/site.ts)
   return {
+    metadataBase: new URL(SITE_URL),
     title: meta.title,
     description: meta.description,
-    alternates: { languages: { pt: "/pt", en: "/en" } },
   };
 }
 
@@ -52,6 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <SmoothScroll />
+        <WebMcpTools lang={lang} data={agentData(lang)} />
         <Navbar lang={lang} dict={dict.nav} homeLabel={dict.logo.homeLabel} />
         {children}
         <Cta />

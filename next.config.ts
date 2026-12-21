@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
     // (search omitted so Unsplash sizing params like ?w=2400 are allowed)
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
   },
+  async rewrites() {
+    // Markdown copy of every page at its URL + ".md": /en.md, /pt/services.md, … (app/api/markdown)
+    return [
+      { source: "/:lang(pt|en).md", destination: "/api/markdown/:lang" },
+      { source: "/:lang(pt|en)/:page(services|contact).md", destination: "/api/markdown/:lang/:page" },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
