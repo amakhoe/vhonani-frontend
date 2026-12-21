@@ -38,6 +38,14 @@ const en = {
     text: "Vhonani Tech is a technology company that helps businesses grow through *smart* *software,* *reliable* *cloud* *infrastructure* and *practical* *automation.* We combine local market knowledge with technical expertise to turn complex challenges into simple, scalable solutions — so our clients can focus on what they do best.",
     more: "More about Vhonani Tech",
   },
+  services: {
+    eyebrow: "What we do",
+    title: "Services built around your business",
+    subtitle:
+      "One partner for your whole digital journey: we plan, build and support the technology that keeps your operation moving.",
+    more: "Learn more",
+    all: "View all services",
+  },
   // TODO: confirm each project's category and description with the product owners.
   projects: {
     title: "Our projects",

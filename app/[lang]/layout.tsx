@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <SmoothScroll />
         <Navbar lang={lang} dict={dict.nav} homeLabel={dict.logo.homeLabel} />
         {children}
         <Footer />

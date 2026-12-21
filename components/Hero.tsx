@@ -146,14 +146,16 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-black/45 via-transparent to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.35))]" />
+      {/* Extra shade behind the copy (bottom right) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_70%_at_85%_85%,rgba(0,0,0,0.6),transparent)]" />
 
       {/* ---------- Copy ---------- */}
       <div className="w-full px-4 pb-16 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
-        <div className="max-w-[62rem]">
-          <h1 className="text-[clamp(1.75rem,3.4vw,3.5rem)] text-balance leading-[1.02] font-medium tracking-[-0.035em] text-white motion-safe:animate-[hero-in_900ms_cubic-bezier(.2,.7,.2,1)_both]">
+        <div className="ml-auto flex max-w-[68rem] flex-col items-end text-right">
+          <h1 className="text-[clamp(2.25rem,5vw,5rem)] text-balance leading-[1.02] font-medium tracking-[-0.035em] text-white motion-safe:animate-[hero-in_900ms_cubic-bezier(.2,.7,.2,1)_both]">
             {dict.title}
           </h1>
-          <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/90 sm:text-[17px] motion-safe:animate-[hero-in_900ms_cubic-bezier(.2,.7,.2,1)_200ms_both]">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-white/90 sm:text-xl motion-safe:animate-[hero-in_900ms_cubic-bezier(.2,.7,.2,1)_200ms_both]">
             {dict.subtitle}
           </p>
         </div>

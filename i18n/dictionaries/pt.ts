@@ -39,6 +39,14 @@ const pt: Dictionary = {
     text: "A Vhonani Tech é uma empresa de tecnologia que ajuda negócios a crescer com *software* *inteligente,* *infraestrutura* *cloud* *fiável* e *automação* *prática.* Unimos o conhecimento do mercado local à experiência técnica para transformar desafios complexos em soluções simples e escaláveis — para que os nossos clientes se possam concentrar no que fazem de melhor.",
     more: "Saiba mais sobre a Vhonani Tech",
   },
+  services: {
+    eyebrow: "O que fazemos",
+    title: "Serviços pensados para o seu negócio",
+    subtitle:
+      "Um só parceiro para toda a sua jornada digital: planeamos, desenvolvemos e apoiamos a tecnologia que mantém a sua operação em movimento.",
+    more: "Saiba mais",
+    all: "Ver todos os serviços",
+  },
   projects: {
     title: "Os nossos projetos",
     subtitle: "Produtos que concebemos e desenvolvemos para resolver problemas reais de empresas e instituições.",
