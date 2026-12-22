@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "../globals.css";
 import Cta from "@/components/Cta";
 import Footer from "@/components/Footer";
+import GlassCursor from "@/components/GlassCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import StructuredData from "@/components/StructuredData";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         {children}
         <Cta />
         <Footer />
+        <GlassCursor />
       </body>
     </html>
   );
