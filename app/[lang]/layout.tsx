@@ -5,8 +5,10 @@ import Cta from "@/components/Cta";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import StructuredData from "@/components/StructuredData";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 // Text and headings (variable: every weight in one file)
 const aspekta = localFont({
@@ -35,9 +37,11 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = await getDictionary();
   return {
+    metadataBase: new URL(SITE_URL),
+    applicationName: SITE_NAME,
     title: meta.title,
     description: meta.description,
-    alternates: { languages: { pt: "/pt", en: "/en" } },
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   };
 }
 
@@ -51,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       className={`${aspekta.variable} ${firaMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <StructuredData lang={lang} dict={dict} />
         <SmoothScroll />
         <Navbar lang={lang} dict={dict.nav} homeLabel={dict.logo.homeLabel} />
         {children}

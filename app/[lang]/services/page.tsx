@@ -4,15 +4,12 @@ import Link from "next/link";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Reveal from "@/components/Reveal";
 import TextReveal from "@/components/TextReveal";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { servicesPage: t } = await getDictionary();
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: { languages: { pt: "/pt/services", en: "/en/services" } },
-  };
+  return pageMetadata(await getLocale(), "/services", t.metaTitle, t.metaDescription);
 }
 
 function Check() {

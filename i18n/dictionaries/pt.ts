@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 const pt: Dictionary = {
   meta: {
-    title: "Vhonani Tech, Lda",
+    title: "Vhonani Tech, Lda | Software, automação e IA",
     description:
-      "A Vhonani Tech, Lda desenvolve websites, aplicações móveis, soluções cloud e consultoria em TI para empresas em crescimento.",
+      "A Vhonani Tech, Lda cria software, automação empresarial e soluções de inteligência artificial em Moçambique, para empresas prontas para crescer.",
   },
   logo: { homeLabel: "Página inicial da Vhonani Tech" },
   nav: {

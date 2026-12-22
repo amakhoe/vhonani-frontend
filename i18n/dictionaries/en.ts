@@ -1,8 +1,8 @@
 const en = {
   meta: {
-    title: "Vhonani Tech, Lda",
+    title: "Vhonani Tech, Lda | Software, automation and AI",
     description:
-      "Vhonani Tech, Lda builds custom websites, mobile apps, cloud solutions and IT consulting for growing businesses.",
+      "Vhonani Tech, Lda designs and builds software, business automation and AI solutions in Mozambique, for companies ready for their next stage.",
   },
   logo: { homeLabel: "Vhonani Tech home" },
   nav: {
