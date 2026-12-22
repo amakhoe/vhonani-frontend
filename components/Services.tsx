@@ -58,9 +58,12 @@ export default function Services({ dict }: { dict: Dictionary["services"] }) {
                     on ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
                   }`}
                 >
-                  <div className="overflow-hidden">
-                    <div className="relative aspect-4/3">
-                      <Image src={IMAGES[i]} alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+                  {/* clip, not hidden: a scroll container here would freeze the parallax */}
+                  <div className="min-h-0 overflow-clip">
+                    <div className="parallax relative aspect-4/3 overflow-clip">
+                      <div className="parallax-image absolute inset-0">
+                        <Image src={IMAGES[i]} alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+                      </div>
                     </div>
                     <p className="pt-5 pb-8 text-base leading-[1.4]">{s.description}</p>
                   </div>
@@ -79,8 +82,10 @@ export default function Services({ dict }: { dict: Dictionary["services"] }) {
                 i === active ? "visible opacity-100" : "invisible opacity-0"
               }`}
             >
-              <div className="relative aspect-4/3 overflow-hidden">
-                <Image src={IMAGES[i]} alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className={`object-cover transition-transform duration-1400 ease-(--ease-reveal) motion-reduce:transition-none ${i === active ? "scale-100" : "scale-110"}`} />
+              <div className="parallax relative aspect-4/3 overflow-clip">
+                <div className="parallax-image absolute inset-0">
+                  <Image src={IMAGES[i]} alt="" fill sizes="(min-width: 1024px) 50vw, 1px" className={`object-cover transition-transform duration-1400 ease-(--ease-reveal) motion-reduce:transition-none ${i === active ? "scale-100" : "scale-110"}`} />
+                </div>
               </div>
               <p className="mt-6 max-w-[42rem] text-lg leading-[1.4]">{s.description}</p>
             </div>

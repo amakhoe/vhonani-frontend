@@ -3,6 +3,16 @@ const en = {
     title: "Vhonani Tech, Lda | Software, automation and AI",
     description:
       "Vhonani Tech, Lda designs and builds software, business automation and AI solutions in Mozambique, for companies ready for their next stage.",
+    keywords: [
+      "Vhonani Tech",
+      "software company Mozambique",
+      "software development",
+      "business automation",
+      "systems integration",
+      "SaaS products",
+      "AI consulting",
+      "AI agents",
+    ],
   },
   logo: { homeLabel: "Vhonani Tech home" },
   nav: {

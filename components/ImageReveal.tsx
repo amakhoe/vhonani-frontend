@@ -8,7 +8,7 @@ export default function ImageReveal({ children, className = "" }: { children: Re
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
     <div ref={ref} data-in={inView || undefined} className={`image-reveal ${className}`}>
-      <div>{children}</div>
+      {children}
     </div>
   );
 }

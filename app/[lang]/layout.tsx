@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
 import Cta from "@/components/Cta";
@@ -34,6 +34,9 @@ export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+// Browser bar in the site's sand colour on phones
+export const viewport: Viewport = { themeColor: "#f0ebe5", colorScheme: "light" };
+
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = await getDictionary();
   return {
@@ -41,6 +44,13 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: SITE_NAME,
     title: meta.title,
     description: meta.description,
+    keywords: meta.keywords,
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: "Vhonani Tech, Lda",
+    category: "technology",
+    // Stops iPhones from turning numbers in the text into blue phone links
+    formatDetection: { telephone: false },
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   };
 }

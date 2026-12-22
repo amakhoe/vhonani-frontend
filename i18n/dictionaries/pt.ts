@@ -5,6 +5,16 @@ const pt: Dictionary = {
     title: "Vhonani Tech, Lda | Software, automação e IA",
     description:
       "A Vhonani Tech, Lda cria software, automação empresarial e soluções de inteligência artificial em Moçambique, para empresas prontas para crescer.",
+    keywords: [
+      "Vhonani Tech",
+      "empresa de software Moçambique",
+      "desenvolvimento de software",
+      "automação empresarial",
+      "integração de sistemas",
+      "produtos SaaS",
+      "consultoria em inteligência artificial",
+      "agentes de IA",
+    ],
   },
   logo: { homeLabel: "Página inicial da Vhonani Tech" },
   nav: {
