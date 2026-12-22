@@ -22,6 +22,7 @@ export default function SmoothScroll() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const firstRender = useRef(true);
+  const lastPage = useRef("");
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -45,12 +46,17 @@ export default function SmoothScroll() {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
+    // Same page in the other language: stay where the visitor is
+    const page = pathname.replace(/^\/(pt|en)(?=\/|$)/, "");
+    const samePage = page === lastPage.current;
+    lastPage.current = page;
     const target = hashTarget();
     if (firstRender.current) {
       firstRender.current = false;
       if (target) lenis.scrollTo(target, { offset: NAV_OFFSET, immediate: true });
       return;
     }
+    if (samePage) return;
     if (target) lenis.scrollTo(target, { offset: NAV_OFFSET });
     else lenis.scrollTo(0, { immediate: true, force: true });
   }, [pathname]);

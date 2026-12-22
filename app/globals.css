@@ -1,25 +1,35 @@
 @import "tailwindcss";
 
-/* Brand colours: white background, #101214 text, #0A84FF accent */
+/* Brand colours: sand background, #101214 text, #0A84FF accent */
 :root {
-  --background: #ffffff;
+  --background: #f0ebe5;
   --foreground: #101214;
 }
 
 @theme {
   --color-ink: #101214;
   --color-accent: #0a84ff;
-  --color-accent-hover: #0070e0; /* darker accent for hovers and gradients */
-  --color-accent-soft: #eaf3ff; /* light accent tint for hover backgrounds */
+  --color-accent-hover: #0057b3; /* darker accent: hovers, and blue text on sand */
+
+  /* Sand replaces white across the site: bg-white, text-white, border-white/15… */
+  --color-white: #f0ebe5;
+
+  /* Greys, warmed to sit on sand: 100–400 fills and lines, 500–700 text */
+  --color-zinc-100: #e2dad0;
+  --color-zinc-200: #d3c9bd;
+  --color-zinc-300: #beb2a4;
+  --color-zinc-400: #9c9082;
+  --color-zinc-500: #5f5648;
+  --color-zinc-600: #4e473c;
+  --color-zinc-700: #3a352d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-geist: var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-aspekta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-aspekta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -30,13 +40,6 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-  }
-}
-
-/* Footer: the 1326 × 1186 desktop composition (everything else gets the stacked layout) */
-@custom-variant desk {
-  @media (min-width: 960px) and (orientation: landscape) and (not (pointer: coarse)) {
-    @slot;
   }
 }
 
@@ -58,15 +61,84 @@ body {
   }
 }
 
-/* ---------- Hero text entrance ---------- */
-@keyframes fadeSlideUp {
+/* ---------- Scroll reveals ---------- */
+/* Each component sets data-in on its root when it comes into view. */
+:root {
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  /* Room for accents, descenders and overhanging letters, without changing the layout */
+  padding: 0.18em 0.05em;
+  margin: -0.18em -0.05em;
+}
+.word > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .words .word > span {
+    transform: translateY(150%);
+    transition: transform 1.1s var(--ease-reveal) calc(var(--delay, 0ms) + var(--i) * 55ms);
+  }
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    transition:
+      opacity 0.9s ease-out,
+      transform 1.1s var(--ease-reveal);
+  }
+  .image-reveal > div {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.3s var(--ease-reveal);
+  }
+  .image-reveal img {
+    transform: scale(1.18);
+    transition: transform 1.8s var(--ease-reveal);
+  }
+  .line-draw {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s var(--ease-reveal);
+  }
+  .wordmark-drop {
+    transform: translateY(-101%);
+    transition: transform 1.4s var(--ease-reveal);
+  }
+
+  .words[data-in] .word > span,
+  .reveal-up[data-in],
+  .image-reveal[data-in] img,
+  [data-in] > .line-draw,
+  [data-in] > .wordmark-drop {
+    opacity: 1;
+    transform: none;
+  }
+  .image-reveal[data-in] > div {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words-load .word > span {
+    animation: word-up 1.2s var(--ease-reveal) calc(var(--delay, 0ms) + var(--i) * 80ms) backwards;
+  }
+}
+
+@keyframes word-up {
+  from {
+    transform: translateY(150%);
+  }
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(1.5rem);
   }
 }
 
@@ -123,46 +195,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [data-animated-bg] * {
     animation: none !important;
-  }
-}
-
-/* ---------- Footer entrance ---------- */
-/* Paused on the first frame until FooterStage sets data-in; --d is each element's delay. */
-@utility foot-rise {
-  animation: foot-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards paused;
-}
-@utility foot-up {
-  animation: foot-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards paused;
-}
-@utility foot-fade {
-  animation: foot-fade 0.6s ease var(--d, 0s) backwards paused;
-}
-
-[data-in] :is([class*="foot-rise"], [class*="foot-up"], [class*="foot-fade"]) {
-  animation-play-state: running;
-}
-
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  footer :is([class*="foot-rise"], [class*="foot-up"], [class*="foot-fade"]) {
-    animation: none !important;
-  }
-}
-
-@keyframes foot-rise {
-  from {
-    transform: translateY(101%);
-  }
-}
-
-@keyframes foot-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-
-@keyframes foot-fade {
-  from {
-    opacity: 0;
   }
 }

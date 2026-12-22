@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
+import Cta from "@/components/Cta";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 
-// Text and headings
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Text and headings (variable: every weight in one file)
+const aspekta = localFont({
+  src: "../fonts/aspekta.woff2",
+  weight: "100 900",
+  variable: "--font-aspekta",
   display: "swap",
 });
 
 // Labels, numbers and other technical details
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+const firaMono = localFont({
+  src: [
+    { path: "../fonts/fira-mono-400.woff2", weight: "400" },
+    { path: "../fonts/fira-mono-500.woff2", weight: "500" },
+    { path: "../fonts/fira-mono-700.woff2", weight: "700" },
+  ],
+  variable: "--font-fira-mono",
   display: "swap",
-});
-
-// Hero and navbar
-const geist = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
+  adjustFontFallback: false,
 });
 
 export async function generateStaticParams() {
@@ -48,12 +48,13 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={lang === "pt" ? "pt-MZ" : "en"}
-      className={`${inter.variable} ${jetbrainsMono.variable} ${geist.variable} h-full antialiased`}
+      className={`${aspekta.variable} ${firaMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <SmoothScroll />
         <Navbar lang={lang} dict={dict.nav} homeLabel={dict.logo.homeLabel} />
         {children}
+        <Cta />
         <Footer />
       </body>
     </html>

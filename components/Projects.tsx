@@ -1,73 +1,85 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { localize } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import { getDictionary } from "@/i18n/get-dictionary";
+import ImageReveal from "./ImageReveal";
 import Reveal from "./Reveal";
+import SectionLabel from "./SectionLabel";
+import TextReveal from "./TextReveal";
 
-// Links and cover images (in /public). The photos are temporary stock —
-// replace them with screenshots of each project (same file names) any time.
-// Names, descriptions and alt text come from the dictionary, in the same order.
-const PROJECTS = [
-  { slug: "cresentia", image: "/services/consulting.jpg" },
-  { slug: "sigrest", image: "/services/web.jpg" },
-  { slug: "schollar", image: "/services/mobile.jpg" },
-  { slug: "wemanage", image: "/services/cloud.jpg" },
+// Cover images (in /public) and live addresses, in the same order as `projects.items` in the dictionaries.
+// TODO: the photos are temporary stock; replace them with pictures of each project (at least 1800px wide).
+// TODO: fill in each `url`, e.g. "https://sigrest.co.mz". The "Visit" link only shows once there is one.
+const PROJECTS: { image: string; url: string }[] = [
+  { image: "/services/consulting.jpg", url: "" },
+  { image: "/services/web.jpg", url: "" },
+  { image: "/services/mobile.jpg", url: "" },
+  { image: "/services/cloud.jpg", url: "" },
 ];
 
+const two = (n: number) => String(n).padStart(2, "0");
+
 export default async function Projects() {
-  const lang = await getLocale();
   const { projects: t } = await getDictionary();
-  const items = PROJECTS.map((p, i) => ({ ...p, ...t.items[i], href: localize(lang, `/projects/${p.slug}`) }));
 
   return (
-    <section
-      id="projects"
-      className="w-full bg-ink px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
-      style={{
-        backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
-        backgroundSize: "28px 28px",
-      }}
-    >
+    <section id="projects" className="w-full bg-white px-4 pt-16 text-ink sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
+      <SectionLabel text={t.eyebrow} />
+
       {/* Heading */}
-      <Reveal className="mx-auto max-w-3xl text-center">
-        <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-medium tracking-[-0.02em] text-white">
-          {t.title}
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/50 sm:text-base">{t.subtitle}</p>
-      </Reveal>
+      <div className="mt-10 grid gap-x-8 gap-y-6 sm:mt-14 lg:grid-cols-3">
+        <TextReveal
+          as="h2"
+          text={t.title}
+          className="text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.02] font-medium tracking-[-0.03em] lg:col-span-2"
+        />
+        <Reveal delay={200}>
+          <p className="max-w-md text-base leading-[1.4] lg:text-lg">{t.subtitle}</p>
+        </Reveal>
+      </div>
 
-      {/* Cards */}
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {items.map((p, i) => (
-          <li key={p.slug}>
-            <Reveal delay={i * 110} className="h-full">
-              <Link
-                href={p.href}
-                className="group relative block aspect-8/7 overflow-hidden rounded-2xl bg-zinc-800 outline-none ring-white/40 focus-visible:ring-2"
-              >
-                <Image
-                  src={p.image}
-                  alt={p.alt}
-                  fill
-                  sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                />
+      {/* Cases */}
+      <ul className="mt-14 sm:mt-20 lg:mt-24">
+        {t.items.map((p, i) => {
+          const { image, url } = PROJECTS[i];
+          return (
+            <li key={p.name} className="mb-12 border-b border-zinc-200 pb-12 last:mb-0">
+              <article className="grid gap-x-8 gap-y-8 lg:grid-cols-3">
+                <ImageReveal className="relative aspect-8/5 overflow-hidden bg-zinc-100 lg:col-span-2">
+                  <Image src={image} alt={p.alt} fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
+                </ImageReveal>
 
-                {/* Dark fade from the top so the text is always readable */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-b from-black/85 via-black/45 via-45% to-transparent"
-                />
+                <Reveal delay={150}>
+                  <p className="inline-block bg-zinc-100 px-2 py-1 font-mono text-xs tracking-[0.08em] uppercase">
+                    {t.caseLabel} {two(i + 1)}/{two(t.items.length)}
+                  </p>
+                  <TextReveal as="h3" text={p.name} delay={300} className="mt-6 text-2xl font-medium tracking-[-0.02em] lg:mt-8" />
+                  <p className="mt-3 font-mono text-[13px] tracking-[0.08em] uppercase">{p.tags.join(" / ")}</p>
+                  <p className="mt-6 border-y border-zinc-200 py-6 text-base leading-[1.4] text-zinc-600">{p.description}</p>
+                  <p className="mt-6 font-mono text-[13px] tracking-[0.08em] uppercase">{t.solutionLabel}:</p>
+                  <p className="mt-5 text-base leading-[1.4] lg:text-lg">{p.solution}</p>
 
-                <div className="relative p-7 sm:p-8">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-accent">{p.category}</span>
-                  <h3 className="mt-2 text-[20px] font-medium tracking-[-0.01em] text-white">{p.name}</h3>
-                  <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/80">{p.description}</p>
-                </div>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
+                  {url && (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/visit mt-8 inline-flex items-center gap-3 text-zinc-600 transition-colors hover:text-accent-hover lg:mt-10"
+                    >
+                      <span className="border-b border-current pb-0.5">
+                        {t.visit} {p.name}
+                      </span>
+                      <ArrowUpRight
+                        size={18}
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5"
+                      />
+                    </a>
+                  )}
+                </Reveal>
+              </article>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Reveal from "@/components/Reveal";
-import { localize } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/get-dictionary";
+import TextReveal from "@/components/TextReveal";
+import { getDictionary } from "@/i18n/get-dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { servicesPage: t } = await getDictionary();
@@ -42,9 +42,8 @@ const FADE_IN = {
 const fadeIn = (delay: keyof typeof FADE_IN) => FADE_IN[delay];
 
 export default async function ServicesPage() {
-  const lang = await getLocale();
   const { servicesPage: t } = await getDictionary();
-  const contact = localize(lang, "/contact");
+  const contact = "#contact"; // the call to action above the footer
 
   return (
     <main className="flex flex-1 flex-col">
@@ -66,7 +65,7 @@ export default async function ServicesPage() {
           <div className={`mt-10 flex flex-wrap items-center justify-center gap-3 ${fadeIn(360)}`}>
             <Link
               href={contact}
-              className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-accent to-accent-hover px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-accent-hover/30 transition hover:shadow-xl hover:shadow-accent-hover/40"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent-hover px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-accent-hover/30 transition hover:shadow-xl hover:shadow-accent-hover/40"
             >
               {t.primaryCta}
               <ArrowRight />
@@ -117,12 +116,10 @@ export default async function ServicesPage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <span className="font-mono text-[13px] font-medium tracking-wider text-accent">
+                <span className="font-mono text-[13px] font-medium tracking-wider text-accent-hover">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h2 className="mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight font-medium tracking-[-0.02em] text-ink">
-                  {s.title}
-                </h2>
+                <TextReveal as="h2" text={s.title} className="mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-tight font-medium tracking-[-0.02em] text-ink" />
                 <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-600">{s.description}</p>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {s.features.map((f) => (
@@ -149,15 +146,13 @@ export default async function ServicesPage() {
       <section
         className="w-full bg-ink px-4 py-20 sm:px-8 sm:py-24 lg:px-12"
         style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgba(240,235,229,0.07) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       >
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="font-mono text-[12px] font-medium uppercase tracking-wider text-accent">{t.processEyebrow}</span>
-          <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-medium tracking-[-0.02em] text-white">
-            {t.processTitle}
-          </h2>
+          <TextReveal as="h2" text={t.processTitle} className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-medium tracking-[-0.02em] text-white" />
         </Reveal>
 
         <ol className="mx-auto mt-14 grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">

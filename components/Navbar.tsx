@@ -4,65 +4,9 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LOCALE_COOKIE, locales, localize, type Locale } from "@/i18n/config";
+import { localize, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-
-/** Same page in the other language: /pt/contact → /en/contact */
-const switchPath = (pathname: string, to: Locale) => pathname.replace(/^\/(pt|en)(?=\/|$)/, `/${to}`);
-
-/** Remember the choice so the proxy sends the visitor back to it next time. */
-const saveLocale = (to: Locale) => {
-  document.cookie = `${LOCALE_COOKIE}=${to}; path=/; max-age=31536000; samesite=lax`;
-};
-
-function LanguageSwitch({
-  lang,
-  pathname,
-  label,
-  overHero,
-  className = "",
-}: {
-  lang: Locale;
-  pathname: string;
-  label: string;
-  overHero: boolean;
-  className?: string;
-}) {
-  return (
-    <div
-      role="group"
-      aria-label={label}
-      className={`flex items-center rounded-lg p-0.5 font-mono text-[11px] font-medium uppercase ${
-        overHero ? "bg-white/10 backdrop-blur-md" : "bg-zinc-100"
-      } ${className}`}
-    >
-      {locales.map((l) => {
-        const active = l === lang;
-        return (
-          <Link
-            key={l}
-            href={switchPath(pathname, l)}
-            hrefLang={l}
-            lang={l}
-            aria-current={active ? "true" : undefined}
-            onClick={() => saveLocale(l)}
-            className={`rounded-md px-2 py-1 transition-colors ${
-              active
-                ? overHero
-                  ? "bg-white text-ink"
-                  : "bg-white text-ink shadow-sm"
-                : overHero
-                  ? "text-white/75 hover:text-white"
-                  : "text-zinc-500 hover:text-ink"
-            }`}
-          >
-            {l}
-          </Link>
-        );
-      })}
-    </div>
-  );
-}
+import CallButton from "./CallButton";
 
 type NavbarProps = {
   lang: Locale;
@@ -78,10 +22,11 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
 
   const home = localize(lang, "/");
   const links = [
-    { label: dict.home, href: home },
+    { label: dict.about, href: `${home}#about` },
     { label: dict.projects, href: `${home}#projects` },
-    { label: dict.studio, href: `${home}#about` },
-    { label: dict.reachUs, href: "#contact" },
+    { label: dict.process, href: `${home}#process` },
+    { label: dict.services, href: `${home}#services` },
+    { label: dict.founders, href: `${home}#founders` },
   ];
 
   // Close the menu after navigating to a new page
@@ -103,7 +48,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
     if (!mobileMenuOpen) return;
     const close = () => setMobileMenuOpen(false);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    const desktop = window.matchMedia("(min-width: 48rem)");
+    const desktop = window.matchMedia("(min-width: 64rem)");
     const root = document.documentElement;
     root.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -115,58 +60,51 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
     };
   }, [mobileMenuOpen]);
 
-  // Pages with a full-bleed dark hero: the bar sits transparently on top of it
+  // The bar sits transparently on top of these pages' heroes; the services one is dark
   const page = pathname.replace(/^\/(pt|en)/, "").replace(/\/$/, "");
-  const darkHero = page === "" || page === "/services";
+  const darkHero = page === "/services";
+  const overlay = darkHero || page === "";
   const solid = scrolled && !mobileMenuOpen;
   const light = mobileMenuOpen || (darkHero && !solid);
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 font-geist transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           solid ? "bg-white/85 shadow-sm backdrop-blur-md" : "bg-transparent"
         }`}
       >
         <nav
-          className={`relative z-30 flex items-center justify-between px-6 transition-[padding] duration-300 md:px-12 lg:px-16 ${
-            solid ? "py-3" : "py-5"
+          className={`relative z-30 flex items-center justify-between px-4 transition-[padding] duration-300 sm:px-8 lg:px-12 ${
+            solid ? "py-2.5" : "py-4"
           }`}
           aria-label={dict.mainLabel}
         >
-          <div className="flex items-center gap-10">
-            <Link
-              href={home}
-              aria-label={homeLabel}
-              onClick={() => setMobileMenuOpen(false)}
-              className={`text-lg font-semibold tracking-tight transition-colors sm:text-xl ${light ? "text-white" : "text-ink"}`}
-            >
-              Vhonani Tech
-            </Link>
-            <div className="hidden items-center gap-8 md:flex">
+          <Link
+            href={home}
+            aria-label={homeLabel}
+            onClick={() => setMobileMenuOpen(false)}
+            className={`text-[1.75rem] leading-none font-bold tracking-[-0.03em] transition-colors sm:text-[2rem] ${light ? "text-white" : "text-ink"}`}
+          >
+            VHONANI
+          </Link>
+
+          <div className="flex items-center gap-6 xl:gap-10">
+            <div className="hidden items-center gap-6 lg:flex xl:gap-12">
               {links.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`text-sm transition-colors ${light ? "text-white/80 hover:text-white" : "text-ink/70 hover:text-ink"}`}
+                  className={`text-base font-medium underline-offset-8 transition-colors hover:underline ${light ? "text-white" : "text-ink"}`}
                 >
                   {l.label}
                 </Link>
               ))}
             </div>
-          </div>
 
-          <div className="flex items-center gap-3">
-            <LanguageSwitch lang={lang} pathname={pathname} label={dict.language} overHero={light} />
-
-            <Link
-              href="#contact"
-              className={`hidden rounded-lg px-5 py-2 text-sm font-medium transition hover:scale-105 md:inline-block ${
-                light ? "bg-white text-black" : "bg-ink text-white"
-              }`}
-            >
-              {dict.talk}
-            </Link>
+            <div className="hidden lg:block">
+              <CallButton label={dict.talk} href="#contact" tone={light ? "outlineLight" : "outline"} />
+            </div>
 
             {/* Mobile menu toggle */}
             <button
@@ -175,7 +113,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMobileMenuOpen((o) => !o)}
-              className={`relative z-50 -mr-2 flex h-10 w-10 items-center justify-center transition active:scale-90 md:hidden ${
+              className={`relative z-50 -mr-2 flex h-10 w-10 items-center justify-center transition active:scale-90 lg:hidden ${
                 light ? "text-white" : "text-ink"
               }`}
             >
@@ -201,7 +139,7 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
         <div
           id="mobile-menu"
           inert={!mobileMenuOpen}
-          className={`absolute inset-x-0 top-0 z-20 overflow-hidden bg-black/98 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          className={`absolute inset-x-0 top-0 z-20 overflow-hidden bg-black/98 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
             mobileMenuOpen ? "h-screen opacity-100" : "pointer-events-none h-0 opacity-0"
           }`}
         >
@@ -221,20 +159,16 @@ export default function Navbar({ lang, dict, homeLabel }: NavbarProps) {
                   {l.label}
                 </Link>
               ))}
-              <Link
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-6 rounded-full bg-white px-8 py-3.5 text-base font-medium text-black transition-transform hover:scale-105"
-              >
-                {dict.talk}
-              </Link>
+              <div className="mt-6">
+                <CallButton label={dict.talk} href="#contact" tone="outlineLight" onClick={() => setMobileMenuOpen(false)} />
+              </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Spacer so page content isn't hidden behind the fixed navbar (dark heroes sit underneath it) */}
-      {!darkHero && <div aria-hidden="true" className="h-20 shrink-0" />}
+      {/* Spacer so page content isn't hidden behind the fixed navbar (heroes sit underneath it) */}
+      {!overlay && <div aria-hidden="true" className="h-20 shrink-0" />}
     </>
   );
 }
